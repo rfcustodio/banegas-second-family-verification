@@ -32,14 +32,14 @@ NUMERIC_TAIL = 11  # m, gates, op, min, p25, median, p75, max, IQR%, ins/op, raw
 ROW_RE = re.compile(r"^\S")
 
 TABLE12_FIELDS = [
-    ("163", "second(71,46)"), ("163", "first(63,37)"), ("163", "first(74,15)"),
-    ("163", "NIST"),
-    ("233", "trinomial(74)"), ("233", "second(83,75)"), ("233", "second(201,16)"),
-    ("233", "first(95,43)"), ("233", "first(79,75)"),
-    ("283", "NIST"), ("283", "first(123,37)"), ("283", "first(111,61)"),
-    ("409", "trinomial(87)"), ("409", "second(179,115)"), ("409", "second(265,72)"),
-    ("571", "NIST"), ("571", "second(207,182)"), ("571", "second(359,106)"),
-    ("571", "second(527,22)"), ("571", "first(218,135)"),
+    ("163", "163 second(71,46)"), ("163", "163 first(63,37)"), ("163", "163 first(74,15)"),
+    ("163", "163 NIST"),
+    ("233", "233 trinomial(74)"), ("233", "233 second(83,75)"), ("233", "233 second(201,16)"),
+    ("233", "233 first(95,43)"), ("233", "233 first(79,75)"),
+    ("283", "283 NIST"), ("283", "283 first(123,37)"), ("283", "283 first(111,61)"),
+    ("409", "409 trinomial(87)"), ("409", "409 second(179,115)"), ("409", "409 second(265,72)"),
+    ("571", "571 NIST"), ("571", "571 second(207,182)"), ("571", "571 second(359,106)"),
+    ("571", "571 second(527,22)"), ("571", "571 first(218,135)"),
 ]
 
 
@@ -55,6 +55,9 @@ def parse_run(path):
                 continue
             tail = tok[-NUMERIC_TAIL:]
             name = " ".join(tok[:-NUMERIC_TAIL])
+            # bench.c prints the degree in front of the name ("163 NIST"); keep it
+            # so that NIST at 163, 283 and 571 are different keys
+            name = f"{tok[-NUMERIC_TAIL]} {name}" if not name.startswith(tok[-NUMERIC_TAIL]) else name
             try:
                 m, gates = int(tail[0]), int(tail[1])
                 op = tail[2]
@@ -91,7 +94,7 @@ def paper(args):
                     continue
                 med = statistics.median(vals)
                 cells.append(f"{med:7.1f} [{min(vals):6.1f},{max(vals):6.1f}]")
-            print(f"{m:>4} {field:<18} {op:<8} {cells[0]:>22} {cells[1]:>22}")
+            print(f"{m:>4} {field.split(' ', 1)[1]:<18} {op:<8} {cells[0]:>22} {cells[1]:>22}")
 
 
 def spread(args):
@@ -112,7 +115,7 @@ def recurrence(args):
         sys.exit("no layout/recurrence-571-22 results; run `make recurrence-571-22` first")
     for key in sorted(data):
         compiler, field, op = key
-        if field != "second(527,22)":
+        if field != "571 second(527,22)":
             continue
         vals = [v for v, _ in data[key]]
         print(f"{compiler:<6} {field} {op:<8} median of minima {statistics.median(vals):8.1f}"
