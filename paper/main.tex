@@ -2285,28 +2285,31 @@ For the NIST pentanomials and trinomials, we use a two-round reduction.
 All routines work on $64$-bit words and were checked against a bit-by-bit
 reference.
 
-We measured cycles on a performance core of an Intel Core i7-1365U
-under Linux~7.3.4, using Clang~23.1.5 and GCC~16.2.1 with
-\texttt{-O3 -march=native} and auto-vectorization disabled.
-We measured independent reductions and chains of squarings and
-multiplications. Squaring uses $\lceil m/64\rceil$ carry-less
-multiplications followed by the same reduction as a product.
-Multiplication uses the same recursive Karatsuba routine for all moduli
-of a given degree. Both use \texttt{PCLMULQDQ}
-\cite{GueronKounavis2010}. Each trial consists of $200,000$
-reductions or squarings, or $25,000$ multiplications.
-\Cref{tab:software} reports the median across eight code placements
-of the minimum over $21$ trials per placement. The minima varied by
-up to $4.4\%$ for reduction and squaring, and by up to $8.3\%$ with
-Clang and $14\%$ with GCC for multiplication.
+We measured on an Intel Xeon processor at $2.10$\,GHz, using Clang~18.1.3
+and GCC~13.3.0 with \texttt{-O3 -march=native -fno-vectorize
+-fno-slp-vectorize}, so auto-vectorization is disabled. Hardware performance
+counters were not available in this environment, so the timings read the
+time-stamp counter, and the values are ticks of that counter rather than core
+cycles. Thread pinning also failed, so a run may move between cores. The
+measured operations are independent reductions and steps of a squaring chain,
+where a squaring uses $\lceil m/64\rceil$ carry-less multiplications
+\cite{GueronKounavis2010} followed by the same reduction. Each value in
+\cref{tab:software} is the median over eight runs of the minimum over the
+trials of a run. The runs differ only in the random seed of the operands:
+code-placement runs, which would vary the function layout, need a linker
+option that was not available, so they are not reported. Over all entries, the
+gap between the smallest and the largest of the eight runs is at most $7.9\%$
+of the median.
 
 \begin{table}[t]
 \centering\small
-\caption{Core cycles per independent reduction and per step of a
-squaring chain at the NIST degrees. Gate counts are as in
-\cref{tab:nist}. The word-level reduction uses $\nu+5$
-shift-and-XOR operations. The lowest cycle count for each operation,
-compiler, and degree is in bold.}
+\caption{Ticks per independent reduction and per step of a squaring chain
+(squaring followed by reduction) at the NIST degrees, measured on an Intel
+Xeon processor at $2.10$\,GHz with the time-stamp counter, not with core
+cycles. Each value is the median over eight runs of the minimum over the
+trials of a run; the runs differ in the random seed. Gate counts and $\nu$
+are as in \cref{tab:nist}. The lowest value in each column and degree is in
+bold.}
 \label{tab:software}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}r l r c r r r r@{}}
@@ -2315,63 +2318,58 @@ compiler, and degree is in bold.}
 \cmidrule(lr){5-6}\cmidrule(l){7-8}
 $m$ & polynomial & gates & $\nu$ & clang & gcc & clang & gcc\\
 \midrule
-163 & second $(71,46)$   &  440 & 1 & \textbf{10.6} & \textbf{10.2} & 32.3 & 33.3\\
-    & first $(74,15)$    &  487 & 0 & 10.7 & 10.3 & 31.2 & 33.6\\
-    & first $(63,37)$    &  487 & 0 & \textbf{10.6} & 10.4 & 32.4 & 35.4\\
-    & NIST               &  571 &   & 13.2 & 12.7 & \textbf{30.0} & \textbf{28.0}\\
+163 & second $(71,46)$ & 440 & 1 & 11.1 & 8.0 & 31.8 & 24.9\\
+    & first $(74,15)$ & 487 & 0 & \textbf{7.8} & 8.1 & 23.1 & 23.8\\
+    & first $(63,37)$ & 487 & 0 & 11.1 & \textbf{7.9} & 29.9 & 25.2\\
+    & NIST & 571 &  & 9.7 & 10.0 & \textbf{22.1} & \textbf{22.1}\\
 \midrule
-233 & second $(83,75)$   &  621 & 1 & 13.9 & 15.5 & 32.5 & 35.3\\
-    & second $(201,16)$  &  632 & 3 & 18.1 & 17.0 & 38.7 & 41.8\\
-    & first $(95,43)$    &  697 & 0 & 13.8 & 14.5 & 33.1 & 35.9\\
-    & first $(79,75)$    &  697 & 0 & 13.8 & 13.9 & 32.8 & 34.6\\
-    & trinomial          &  464 &   & \textbf{10.2} & \textbf{12.0} & \textbf{29.5} & \textbf{30.8}\\
+233 & second $(83,75)$ & 621 & 1 & 10.3 & 12.6 & 23.9 & 25.6\\
+    & second $(201,16)$ & 632 & 3 & 13.5 & 13.6 & 27.2 & 30.4\\
+    & first $(95,43)$ & 697 & 0 & 10.2 & 11.8 & 24.4 & 26.4\\
+    & first $(79,75)$ & 697 & 0 & 10.3 & 12.7 & 24.4 & 25.4\\
+    & trinomial & 464 &  & \textbf{7.3} & \textbf{9.3} & \textbf{21.8} & \textbf{23.3}\\
 \midrule
-283 & first $(123,37)$   &  847 & 0 & \textbf{15.3} & \textbf{17.0} & 35.6 & 36.1\\
-    & first $(111,61)$   &  847 & 0 & \textbf{15.3} & \textbf{17.0} & 35.6 & 36.1\\
-    & NIST               &  862 &   & 19.4 & 18.5 & \textbf{34.4} & \textbf{33.2}\\
+283 & first $(123,37)$ & 847 & 0 & 11.3 & \textbf{12.6} & 26.2 & 26.9\\
+    & first $(111,61)$ & 847 & 0 & \textbf{11.2} & \textbf{12.6} & 26.2 & 27.0\\
+    & NIST & 862 &  & 14.1 & 14.1 & \textbf{25.4} & \textbf{24.6}\\
 \midrule
-409 & second $(179,115)$ & 1109 & 1 & 19.9 & 22.6 & 41.6 & 43.2\\
-    & second $(265,72)$  & 1152 & 1 & 23.0 & 23.1 & 39.7 & 42.3\\
-    & trinomial          &  816 &   & \textbf{15.9} & \textbf{17.9} & \textbf{26.6} & \textbf{27.4}\\
+409 & second $(179,115)$ & 1109 & 1 & 14.8 & 17.0 & 31.0 & 32.5\\
+    & second $(265,72)$ & 1152 & 1 & 17.1 & 17.1 & 29.3 & 33.5\\
+    & trinomial & 816 &  & \textbf{11.7} & \textbf{13.4} & \textbf{19.6} & \textbf{21.6}\\
 \midrule
-571 & second $(207,182)$ & 1528 & 1 & \textbf{30.3} & 29.1 & \textbf{39.6} & 45.4\\
-    & second $(359,106)$ & 1604 & 1 & 34.2 & 31.0 & 44.4 & 49.9\\
-    & second $(527,22)$  & 1534 & 4 & 45.6 & 42.0 & 57.2 & 65.7\\
-    & first $(218,135)$  & 1711 & 0 & 31.2 & \textbf{28.9} & 41.0 & 45.5\\
-    & NIST               & 2003 &   & 45.0 & 34.0 & 48.3 & \textbf{43.4}\\
+571 & second $(207,182)$ & 1528 & 1 & 23.6 & 22.4 & 30.8 & \textbf{33.4}\\
+    & second $(359,106)$ & 1604 & 1 & 25.2 & 22.9 & 32.8 & 36.8\\
+    & second $(527,22)$ & 1534 & 4 & 33.8 & 63.8 & 42.0 & 81.8\\
+    & first $(218,135)$ & 1711 & 0 & \textbf{23.0} & \textbf{22.3} & \textbf{30.2} & 33.9\\
+    & NIST & 2003 &  & 34.0 & 26.0 & 36.5 & 39.0\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For independent reductions, the two families have similar costs at
-$m=163$ and $m=571$. At $m=163$, they use $18$--$20\%$ fewer
-cycles than the NIST pentanomial. At $m=571$, the fastest member of
-each family saves $14$--$33\%$, depending on the compiler. At
-$m=283$, the first family saves $8$--$21\%$. The trinomials are
-fastest at $m=233$ and $m=409$. Within the second family, the cost
-depends on both $\nu$ and the number of words touched by each shift.
-The gate counts in \cref{tab:software} describe bit-level circuits,
-while the cycle counts measure the packed-word implementation.
+At $m=163$, the first member $(74,15)$ of the first family needs $7.8$ ticks
+per reduction with Clang, against $9.7$ for the NIST pentanomial. With GCC,
+the members $(63,37)$ and $(71,46)$ need about $8$ ticks against $10.0$ for
+NIST, but with Clang they need $11.1$ ticks, which is slower than NIST. At
+$m=283$, the first family needs $11.2$ to $11.3$ ticks with Clang and $12.6$
+with GCC, against $14.1$ for NIST with either compiler. At $m=571$, the members
+$f_{207,182}$ and $f_{218,135}$ need between $22.3$ and $23.6$ ticks, against
+$34.0$ for NIST with Clang and $26.0$ with GCC, which is a saving of about
+$14\%$ with GCC and between $31\%$ and $32\%$ with Clang. The member
+$f_{527,22}$ is the slowest reduction at this degree, at $63.8$ ticks with
+GCC. The trinomials are the fastest reductions at $m=233$ and $m=409$ with
+both compilers. The gate counts in \cref{tab:software} describe bit-level
+circuits, whereas the ticks measure the packed-word implementation.
 
-For chained squarings, the NIST moduli are fastest at $m=163$,
-$233$, $283$, and $409$ with both compilers. At $m=571$,
-$f_{207,182}$ is fastest with Clang ($39.6$ cycles), and the NIST
-pentanomial is fastest with GCC ($43.4$ cycles). This is consistent
-with the shorter dependency chain of the NIST reduction, whose
-shifted copies of $H$ can be computed independently. These timings
-use the generic reduction after squaring. In chained multiplication,
-the polynomial product dominates, and the differences between moduli
-are comparable to the variation across code placements.
-
-For $f_{527,22}$, computing the comb sums in one high-to-low pass
-reduces the cost of an independent reduction from $45.6$ to $36.7$
-cycles with Clang and from $42.0$ to $33.0$ with GCC. In the
-squaring chain, the same change increases the cost with Clang and
-decreases it with GCC. Auto-vectorization can also change the
-ranking. At $m=571$, it brings the NIST reduction to about $30$
-cycles with Clang, close to $f_{207,182}$. With GCC, store-to-load
-forwarding stalls increase the cost of all the reductions, and the
-NIST pentanomial becomes the fastest at this degree.
+For a step of a squaring chain, the NIST pentanomial is the fastest at $m=163$
+and $m=283$ with both compilers, and the trinomials are the fastest at $m=233$
+and $m=409$. At $m=571$, the members $f_{218,135}$ and $f_{207,182}$ are faster
+than NIST, with $30.2$ to $30.8$ ticks against $36.5$ with Clang and $33.4$ to
+$33.9$ ticks against $39.0$ with GCC, a saving of about $13\%$ to $17\%$. The
+member $f_{527,22}$ is again the slowest, at $81.8$ ticks with GCC. Because
+reductions and squarings rank the members differently, the best modulus
+depends on which operation dominates the computation. These results come from
+one processor and two compilers, so they describe this platform and should not
+be read as a general ranking.
 
 
 % ==================================================================
@@ -2419,17 +2417,15 @@ the algebraic result can be adapted to different implementation models. These
 comparisons concern reduction costs and do not, by themselves, establish an
 advantage in overall hardware area, energy consumption or software execution
 time; the best modulus depends on the architecture and on the operation
-\cite{Scott2007}. The software measurements of \cref{sec:software} illustrate
-this. In the throughput of the reduction, the word-level formulations of both
-families need $14\%$ to $33\%$ fewer cycles than the reductions modulo the
-NIST pentanomials at degrees $163$ and $571$ in scalar code, but the two
-families are equivalent to each other: the first needs one word operation
-fewer, which offsets its larger number of gates. In latency, as in a chain of
-squarings, the results are mixed and depend on the compiler, with the NIST
-pentanomial often the fastest; in a chain of full multiplications the product
-dominates and the modulus makes no significant difference; and with
-auto-vectorization the ranking follows the code generated by the compiler
-rather than the polynomial. In a full multiplier the saving is small in relative terms,
+\cite{Scott2007}. The software measurements of \cref{sec:software} illustrate this. On the
+Xeon platform used here, the best members of both families beat the NIST
+pentanomial at $m=571$ with either compiler, and the first family does so at
+$m=283$; at $m=163$ only some members beat NIST, and for chained squarings the
+NIST pentanomial is the fastest at $m=163$ and $m=283$. The member
+$f_{527,22}$ is the slowest reduction at $m=571$ under GCC. The ranking
+therefore depends on the member, the compiler, and the operation, so these
+timings do not establish a general advantage in software execution time. In a
+full multiplier the saving is small in relative terms,
 between $0.5\%$ and $1.0\%$ against the NIST pentanomials with a Karatsuba
 product (\cref{tab:mult}). The reduction matters most where it dominates, as in
 squaring and therefore in inversion, but there the best modulus is not always
