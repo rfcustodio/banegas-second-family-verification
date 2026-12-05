@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Ftm}{\F_{2^m}}
+\newcommand{\Red}{\operatorname{Red}}
+\newcommand{\dX}{\operatorname{dXOR}}
+\newcommand{\CX}{\operatorname{CX}}
+\newcommand{\xor}{\oplus}
+
+\begin{document}
+\title{Supplementary Material:\\ Efficient Closed-Form Reduction for Banegas' Second Family of Pentanomials}
+\author{}
+\date{}
+\maketitle
+
+This Supplementary Material accompanies the paper. It contains the proofs that were moved out of the main text to meet the page limit, together with Tables~S1 and~S2 and Figures~S1 and~S2. Items are numbered as in the main text unless they carry the prefix S.
+
+\section{Proof of Theorem 7 (closed-form quotient)}
+
+\begin{proof}
+Let $\tilde q_j$ denote the right-hand side of (6), extended to
+all $j\ge0$. By definition, $\tilde q_j=0$ for $j>n$.
+
+We verify that $\tilde q_j$ satisfies (5). Substitution gives
+\begin{align*}
+&\tilde q_j+\tilde q_{j+c}
+ +\tilde q_{j+2c}+\tilde q_{j+b+c}\\
+&\quad=
+ (C_j+C_{j+c}+h_{j+b+c})\\
+&\qquad+
+ (C_{j+c}+C_{j+2c}+h_{j+b+2c})\\
+&\qquad+
+ (C_{j+2c}+C_{j+3c}+h_{j+b+3c})\\
+&\qquad+
+ (C_{j+b+c}+C_{j+b+2c}
+  +h_{j+2b+2c}).
+\end{align*}
+
+Since $b+2c=m>n$, the terms $h_{j+b+2c}$, $h_{j+b+3c}$, $h_{j+2b+2c}$ and
+$C_{j+b+2c}$ vanish. The terms $C_{j+c}$ and $C_{j+2c}$ each occur twice and
+therefore cancel over $\F_2$.
+
+Furthermore, $C_{j+b+c}=h_{j+b+c}$, since $j+b+4c>n$. These two terms also
+cancel, leaving
+\[
+  C_j+C_{j+3c}=h_j,
+\]
+which is the relation $C_j=h_j+C_{j+3c}$ of Definition 6.
+Hence $\tilde q_j$ satisfies (5). As the recurrence is triangular and
+has a unique solution with $q_j=0$ for $j>n$, we obtain $\tilde q_j=q_j$,
+proving (6).
+
+For (7), consider first $0\le k<c$. Since $q_{k-c}=0$, we have
+$U_k=q_k$, giving the first case.
+
+For $k\ge c$, (6) applied to $j=k$ and to $j=k-c$ gives
+\begin{align*}
+ q_k&=C_k+C_{k+c}+h_{k+b+c},\\
+ q_{k-c}&=C_{k-c}+C_k+h_{k+b}.
+\end{align*}
+Hence
+\begin{align*}
+ U_k
+ &=q_k+q_{k-c}\\
+ &=(C_k+C_{k+c}+h_{k+b+c})\\
+ &\quad +(C_{k-c}+C_k+h_{k+b}).
+\end{align*}
+The two occurrences of $C_k$ cancel, and $k+b+c\ge b+2c=m>n$, so
+$h_{k+b+c}=0$. Therefore,
+\[
+  U_k=C_{k-c}+C_{k+c}+h_{k+b}.
+\]
+
+Finally, substituting $S=\{c,b,b+c\}$ into (4) gives
+\begin{align*}
+ r_i
+ &=d_i+q_i+q_{i-c}+q_{i-b}
+   +q_{i-b-c}\\
+ &=d_i+U_i+U_{i-b},
+\end{align*}
+which proves (8).
+\end{proof}
+
+\section{Proof of Theorem 13 (chain construction)}
+
+\begin{proof}
+\emph{Availability of operands.} In the first loop, $P_i$ with $\sigma(i)\ne1$
+uses $E_{i+c}$. Either $i+c>n-c$, and the value is free by Lemma 12, or
+$\sigma(i+c)=\sigma(i)+1\in\{0,1\}$ and $E_{i+c}$ was computed at the earlier
+step $i+c$. Likewise, $E_i$ with $\sigma(i)\ne2$ uses $P_{i+2c}$, which is
+either free or has $\sigma(i+2c)=\sigma(i)+2\in\{0,2\}$ and index at least
+$2c-1$, so it was computed at step $i+2c$. In the second loop, $\sigma(k)=1$
+gives $\sigma(k-c)=0$, so both $E_{k-c}$ and $E_k$ are available. The values
+$E_k$ with $k\le 2c-2$ used in the third loop have $\sigma(k)\in\{0,1\}$.
+
+\emph{Correctness.} By Lemma 12, every gate of the first two loops
+computes the value it names. For the values $U_k$ we use (7).
+If $k\le c-2$, then $U_k=C_k+C_{k+c}+h_{k+b+c}=E_k+h_{k+b+c}$. At $k=c-1$,
+$h_{m-1}=0$ and $U_{c-1}=E_{c-1}$. If $c\le k\le 2c-2$, then
+\begin{align*}
+  U_k&=C_{k-c}+C_{k+c}+h_{k+b}\\
+     &=(E_{k-c}+h_{k+b})+E_k
+      =U_{k-c}+E_k .
+\end{align*}
+If $2c-1\le k\le b+c-2$, then $k+b>n$ and $U_k=P_k$; for larger $k$,
+$U_k=C_{k-c}=h_{k-c}$ as in Algorithm 1. The last loop is (8).
+
+\emph{XOR count.} The values $P_k$ with $2c-1\le k\le n-c$ cost one gate each,
+in the first or in the second loop, which gives $n-3c+2=b-c$ gates. The values
+$E_t$ with $0\le t\le n-c$ and $\sigma(t)\ne2$ cost one gate each; with $u=t+1$,
+the excluded indices are exactly those counted by $N(b,c)$, so this gives
+$b+c-1-N(b,c)$ gates. The values $U_k$ cost $2(c-1)$ gates, and the outputs
+cost $m+2c$, as in Theorem 8. The total is
+\[
+  (b-c)+(b+c-1-N)+2c-2+m+2c=3m-3-N(b,c).
+\]
+
+\emph{The count $N(b,c)$.} The integers $u$ with $\lfloor u/c\rfloor\equiv2
+\pmod3$ form the blocks $[2c,3c-1]$, $[5c,6c-1]$, and so on, of $c$ integers
+each. Writing $b+c=3c\eta+\xi$ with $0\le\xi<3c$, the range $1\le u\le b+c-1$
+contains $\eta$ complete blocks and $\max(0,\xi-2c)$ elements of the next one.
+If $b<2c$, then $b+c-1<3c-1$ and $N=b-c<c$. If $2c\le b\le4c$, the first
+block is complete and the second is not reached, so $N=c$. If $b\ge4c+1$, then
+$b+c-1\ge5c$ and $N\ge c+1$. Finally, $N\ge(b+c-2c)/3=(b-c)/3$, and
+$b-c=m-3c$ gives $3m-3-N\le\tfrac83m+c-3$.
+\end{proof}
+
+\section{Proofs of Corollary 16 and Proposition 17 (word-level reduction and low-depth variant)}
+
+\noindent\textbf{Corollary 16.}
+\begin{proof}
+The coefficient of $x^t$ in $\sum_{\ell\ge0}(H\gg3c\ell)$ is the comb sum $C_t$. The
+expression for $Q$ follows from (6), while $U=(1+x^c)Q$ and the
+expression for the remainder follow from (8).
+
+After doubling step $j$, each coefficient of $C$ contains the sum of the
+corresponding $2^{j+1}$ terms, or all available terms if fewer remain. Thus, the
+complete comb sums are obtained once $3c\cdot2^{j+1}>n$.
+\end{proof}
+
+\noindent\textbf{Proposition 17.}
+\begin{proof}
+At doubling step $j$, an XOR gate is required for each position $t$ satisfying
+$t+3c\cdot2^j\le n$. The number of gates at that step is therefore
+\[
+  \max(0,n+1-3c\cdot2^j).
+\]
+Each step adds one level to the circuit depth.
+
+The first step, $j=0$, requires $n+1-3c=b-c-1$ gates, matching the comb-sum cost
+in Algorithm 1. The remaining steps account for the additional gates in the
+stated bound.
+
+The subsequent stages are unchanged and contribute at most four levels, as
+established in Proposition 9. Thus, the overall depth is at most $\nu+4$.
+\end{proof}
+
+\section{Proof of Lemma 19 (elimination of the low inputs)}
+
+\begin{proof}
+By (8), $\ell_i=U_i+U_{i-b}$, with $U_{i-b}=0$ for $i<b$. By
+(7), $U_k$ contains $h_k$ for $0\le k<c$ and $h_{k-c}$ for
+$k\ge c$, and all its other terms have larger indices. Let $\lambda(k)$ be this
+smallest index; it is at most $m-1-c\le n$, so the term is present. For $i<b$,
+$\ell_i=U_i\ne0$. For $i\ge b$, $\lambda(i-b)\le i-b<i-c=\lambda(i)$, so
+$h_{\lambda(i-b)}$ occurs in $U_{i-b}$ but not in $U_i$, and $\ell_i\ne0$.
+
+A circuit for $M'$ followed by one gate $r_i=d_i\xor\ell_i$ per output gives
+$\Red(f)\le m+\Red(M')$. Conversely, take any circuit for the reduction map.
+Each $d_i$ occurs only in $r_i$, and $r_i\ne d_i$ because $\ell_i\ne0$, so some
+gate receives $d_i$ directly. Setting $d_i=0$ turns that gate into a copy of its
+other operand (or into the constant $0$), so it can be removed without changing
+the outputs for $d_i=0$. Doing this for $i=0,\dots,m-1$ removes at least $m$
+gates and leaves a circuit for $M'$. Hence $\Red(f)\ge m+\Red(M')$.
+\end{proof}
+
+\section{Proof of Proposition 20 (irreducible special members)}
+
+\begin{proof}
+If $G=AB$ is a nontrivial factorization, then $f=A(x^\gamma)B(x^\gamma)$ is
+reducible. For irreducible $G$, the first statement is Theorem~3.35 of
+\cite{LidlNiederreiter1997} over $\F_2$. That theorem has a third condition,
+namely that $4\mid\gamma$ implies $4\mid 2^\kappa-1$; since $e$ is odd, the first
+condition already forces $\gamma$ to be odd, so the third one always holds.
+
+For the special members, $f_{5,1}=(x^3+x+1)(x^4+x^3+1)$ and
+$f_{3,2}=(x^3+x+1)(x^4+x+1)$ are reducible, so all their stretched copies are
+reducible. The polynomial $f_{2,1}=x^4+x^3+x^2+x+1$ is irreducible of order
+$e=5$, and $(2^4-1)/5=3$. The polynomials $f_{3,1}$ and $f_{4,1}$ are
+irreducible of orders $31=2^5-1$ and $63=2^6-1$, that is, primitive, so the
+gcd condition is automatic. The three cases follow.
+\end{proof}
+
+\section{Supplementary tables and figures}
+
+\begin{table*}[t]
+\centering\small
+\caption{Reduction program for
+$f_{6,5}=x^{16}+x^{11}+x^6+x^5+1$
+(Example 11).}
+\label{tab:ex16}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Step & Instructions & XORs\\
+\midrule
+Pairs
+  & $Z_i=h_i\xor h_{i+11}$, $i=0,\dots,3$
+  & 4\\
+$U$
+  & $U_i=Z_i\xor h_{i+5}$ ($i\le3$);
+    $U_4=h_4\xor h_9$
+  & 5\\
+  & $U_i=Z_{i-5}\xor h_{i+5}$ ($5\le i\le8$);
+    $U_9=h_4\xor h_{14}$
+  & 5\\
+  & $U_i=h_{i-5}$ for $10\le i\le15$
+  & 0\\
+Outputs
+  & $r_i=d_i\xor U_i$ ($0\le i\le5$);
+    $r_i=d_i\xor U_i\xor U_{i-6}$ ($6\le i\le15$)
+  & 26\\
+\midrule
+Total & & $40=3m-c-3$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering\small
+\caption{Irreducible special members with $5\le m\le1100$. Closed form:
+$3m-c-3$ (Theorem 8); strips: bound (2) with
+Table 2; generic: best irreducible generic member of the same degree,
+with the better of Theorem 8 and Theorem 13.}
+\label{tab:specirr}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}r c r r r r@{}}
+\toprule
+$m$ & $G$ & $\gamma$ & closed form & strips & generic\\
+\midrule
+$5$   & $f_{3,1}$ & $1$   & $11$      & $\mathbf{10}$      & none\\
+$6$   & $f_{4,1}$ & $1$   & $14$      & $\mathbf{14}$      & none\\
+$18$  & $f_{4,1}$ & $3$   & $48$      & $\mathbf{44}$      & none\\
+$20$  & $f_{2,1}$ & $5$   & $52$      & $\mathbf{34}$      & $51$\\
+$42$  & $f_{4,1}$ & $7$   & $116$     & $\mathbf{104}$     & none\\
+$54$  & $f_{4,1}$ & $9$   & $150$     & $\mathbf{134}$     & $144$\\
+$100$ & $f_{2,1}$ & $25$  & $272$     & $\mathbf{174}$     & $269$\\
+$126$ & $f_{4,1}$ & $21$  & $354$     & $\mathbf{314}$     & none\\
+$155$ & $f_{3,1}$ & $31$  & $431$     & $\mathbf{370}$     & $411$\\
+$162$ & $f_{4,1}$ & $27$  & $456$     & $\mathbf{404}$     & $439$\\
+$294$ & $f_{4,1}$ & $49$  & $830$     & $\mathbf{734}$     & none\\
+$378$ & $f_{4,1}$ & $63$  & $1,068$  & $\mathbf{944}$    & $1,026$\\
+$486$ & $f_{4,1}$ & $81$  & $1,374$  & $\mathbf{1,214}$  & $1,333$\\
+$500$ & $f_{2,1}$ & $125$ & $1,372$  & $\mathbf{874}$     & $1,342$\\
+$882$ & $f_{4,1}$ & $147$ & $2,496$  & $\mathbf{2,204}$  & none\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_strips.pdf}
+\caption{Strips for $f_{6,3}(x)=G(x^3)$, with $G=f_{2,1}$ and $m=12$. Each coefficient
+$d_j$ belongs to strip $j\bmod\gamma$ with $\gamma=3$. All exponents of $f$ are
+multiples of $3$ (hatched), so the reduction splits into three independent reductions
+modulo $G$, one per strip.}
+\label{fig:strips}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_comb.pdf}
+\caption{Comb sums and the closed-form expression
+(7) for $b=11$, $c=2$
+($m=15$, $n=13$, stride $3c=6$).
+Top: the comb sum $C_1$, formed by coefficients
+at intervals of $6$.
+Bottom: $U_2=C_0+C_4+h_{13}$, comprising
+two comb sums (green and orange) and one
+additional high coefficient (blue).}
+\label{fig:comb}
+\end{figure*}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}
