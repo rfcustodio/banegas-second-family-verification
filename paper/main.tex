@@ -90,8 +90,8 @@ analyzed, but the second,
 \(f_{b,c}(x)=x^{b+2c}+x^{b+c}+x^b+x^c+1\) with \(b>c\ge1\), was left open. For \(m=b+2c\), we derive a closed form for the quotient of the polynomial
 division, in terms of comb sums of stride \(3c\), and turn it into a reduction circuit with
 at most \(3m-c-3\) XOR gates and depth at most \(\lfloor (m-2)/(3c)\rfloor+4\). A second
-construction splits the reduction into \(c\) independent chains and uses \(3m-3-N(b,c)\)
-XOR gates, where \(N(b,c)\) is the count of Theorem~\ref{thm:chain}, which satisfies \(N(b,c)=(m-c)/3+O(c)\); it is shorter whenever \(b\ge4c+1\). Both
+construction splits the computation of the intermediate sums into \(c\) independent chains and uses \(3m-3-N(b,c)\)
+XOR gates, where \(N(b,c)\) is the number of integers \(u\le b+c-1\) with \(\lfloor u/c\rfloor\equiv 2 \pmod 3\) (Theorem~\ref{thm:chain}); it is shorter whenever \(b\ge4c+1\). Both
 approach \(8m/3\) gates, at opposite ends of the range of \(c\). Members built from five
 small base pentanomials split into independent strips, and strip programs that a SAT solver
 proves optimal give shorter circuits. We verified both constructions symbolically
@@ -213,7 +213,7 @@ $\lfloor(m-2)/(3c)\rfloor+4$. The corresponding multiplier requires $m^2+m-c-2$
 XOR gates (\cref{thm:main,prop:depth,cor:mult}).
 
 \item We show that this construction is not optimal and give a second one, based
-on identities between sums of comb sums, which splits the reduction into $c$
+on identities between sums of comb sums, which splits the computation of the intermediate sums into $c$
 independent chains. It uses exactly $3m-3-N(b,c)$ XOR gates, where $N(b,c)$ counts the integers
 $u\le b+c-1$ with $\lfloor u/c\rfloor\equiv2\pmod 3$ (\cref{thm:chain}); it improves on
 $3m-c-3$ whenever $b\ge4c+1$, and approaches $\tfrac83m$ when $c$ is small. For
@@ -2234,7 +2234,7 @@ family has depth $5$ or more.
 \centering\small
 \caption{Second family against the first under a limit $D$ on the depth of
 the reduction circuit, in the $405$ degrees with irreducible members of both
-families. The first family has depth $3$ in all of them. Saving: mean
+families. The first family has depth $3$ in all of them. The depths of the second family refer to the circuits generated in this study. Saving: mean
 relative difference in gates to the best member of the first family, over the
 degrees of the third column.}
 \label{tab:depth}
@@ -2286,8 +2286,9 @@ All routines work on $64$-bit words and were checked against a bit-by-bit
 reference.
 
 We measured on an Intel Xeon processor at $2.10$\,GHz, using Clang~18.1.3
-and GCC~13.3.0 with \texttt{-O3 -march=native -fno-vectorize
--fno-slp-vectorize}, so auto-vectorization is disabled. Hardware performance
+with \texttt{-O3 -march=native -fno-vectorize -fno-slp-vectorize} and GCC~13.3.0
+with \texttt{-O3 -march=native -fno-tree-vectorize}, so auto-vectorization is
+disabled for both compilers. Hardware performance
 counters were not available in this environment, so the timings read the
 time-stamp counter, and the values are ticks of that counter rather than core
 cycles. Thread pinning also failed, so a run may move between cores. The
@@ -2295,9 +2296,14 @@ measured operations are independent reductions and steps of a squaring chain,
 where a squaring uses $\lceil m/64\rceil$ carry-less multiplications
 \cite{GueronKounavis2010} followed by the same reduction. Each value in
 \cref{tab:software} is the median over eight runs of the minimum over the
-trials of a run. The runs differ only in the random seed of the operands:
-code-placement runs, which would vary the function layout, need a linker
-option that was not available, so they are not reported. Over all entries, the
+trials of a run. Each run has $21$ trials, and each sample of a trial performs
+$200\,000$ operations. Within a trial, the order of the samples is shuffled and
+the stack is moved by a random offset in $[0,4096)$ bytes before each sample.
+The seed of a run changes only this order and these offsets; the operands are
+the same in all runs. Code-placement runs, which would vary the function
+layout, need a linker option that was not available, so they are not reported.
+The raw samples, the commands and the script that computes
+\cref{tab:software} are in the repository, in \texttt{c\_code/}. Over all entries, the
 gap between the smallest and the largest of the eight runs is at most $7.9\%$
 of the median.
 
@@ -2307,9 +2313,13 @@ of the median.
 (squaring followed by reduction) at the NIST degrees, measured on an Intel
 Xeon processor at $2.10$\,GHz with the time-stamp counter, not with core
 cycles. Each value is the median over eight runs of the minimum over the
-trials of a run; the runs differ in the random seed. Gate counts and $\nu$
-are as in \cref{tab:nist}. The lowest value in each column and degree is in
-bold.}
+trials of a run; the runs differ only in the schedule described in
+\cref{sec:software}. Gate counts are the smaller of the bounds of
+\cref{thm:main,thm:chain} for second-family members, $3m-2$ for first-family
+members, $2m-2$ for trinomials, and the Conta-XOR counts of \cref{tab:nist} for
+NIST pentanomials. For second-family members, $\nu=\lceil\log_2((n+1)/(3c))\rceil$
+as in \cref{cor:word}; first-family members use no comb sums, so their $\nu$
+is entered as $0$. The lowest value in each column and degree is in bold.}
 \label{tab:software}
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}r l r c r r r r@{}}
@@ -2352,7 +2362,7 @@ the members $(63,37)$ and $(71,46)$ need about $8$ ticks against $10.0$ for
 NIST, but with Clang they need $11.1$ ticks, which is slower than NIST. At
 $m=283$, the first family needs $11.2$ to $11.3$ ticks with Clang and $12.6$
 with GCC, against $14.1$ for NIST with either compiler. At $m=571$, the members
-$f_{207,182}$ and $f_{218,135}$ need between $22.3$ and $23.6$ ticks, against
+the second-family member $f_{207,182}$ and the first-family member with $(b,c)=(218,135)$ need between $22.3$ and $23.6$ ticks, against
 $34.0$ for NIST with Clang and $26.0$ with GCC, which is a saving of about
 $14\%$ with GCC and between $31\%$ and $32\%$ with Clang. The member
 $f_{527,22}$ is the slowest reduction at this degree, at $63.8$ ticks with
@@ -2362,7 +2372,7 @@ circuits, whereas the ticks measure the packed-word implementation.
 
 For a step of a squaring chain, the NIST pentanomial is the fastest at $m=163$
 and $m=283$ with both compilers, and the trinomials are the fastest at $m=233$
-and $m=409$. At $m=571$, the members $f_{218,135}$ and $f_{207,182}$ are faster
+and $m=409$. At $m=571$, the first-family member with $(b,c)=(218,135)$ and the second-family member $f_{207,182}$ are faster
 than NIST, with $30.2$ to $30.8$ ticks against $36.5$ with Clang and $33.4$ to
 $33.9$ ticks against $39.0$ with GCC, a saving of about $13\%$ to $17\%$. The
 member $f_{527,22}$ is again the slowest, at $81.8$ ticks with GCC. Because
@@ -2384,7 +2394,7 @@ based on greedy optimization, the construction follows directly from the
 algebraic structure of the defining polynomial and applies uniformly to all
 parameters $b>c\ge1$. The closed form is not optimal, and the same algebra also
 shows how to improve it. Rewriting the reduction in terms of sums of pairs of
-comb sums splits it into $c$ independent chains and gives a second construction
+comb sums splits the intermediate sums into $c$ independent chains and gives a second construction
 with $3m-3-N(b,c)$ XOR gates, which is shorter whenever $b\ge4c+1$. The two
 constructions complement each other: the first approaches $\tfrac83m$ gates
 when $c$ is close to $m/3$, the second when $c$ is small, and the first has the
@@ -2405,7 +2415,7 @@ contains irreducible members in cases where the first family does not, including
 degrees for which irreducible trinomials are unavailable, and wherever it has
 members in those degrees its reduction bounds are lower than those of the first
 family and of type I and type II pentanomials. The first family keeps the
-advantage in depth: its reduction circuits have depth $3$, while those of the
+advantage in depth: its reduction circuits have depth $3$, while the circuits generated in this study for the
 second family have depth $4$ or more in all but two of the degrees in which
 both have irreducible members, and in $292$ of these degrees the second family
 still has fewer gates when its depth is limited to $4$ (\cref{sec:depth}). At
