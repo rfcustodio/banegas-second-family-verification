@@ -84,23 +84,21 @@ Engineering Research Council of Canada (NSERC) under Grant RGPIN-2024-05342.}
 
 \begin{abstract}
 In polynomial-basis arithmetic over \(\F_{2^m}\), the defining irreducible polynomial
-determines the cost of modular reduction. Using a greedy XOR-counting heuristic, Banegas
+determines the cost of modular reduction. Using a greedy exclusive-or (XOR) counting heuristic, Banegas
 identified two families of pentanomials with low reduction cost. The first has since been
 analyzed, but the second,
 \(f_{b,c}(x)=x^{b+2c}+x^{b+c}+x^b+x^c+1\) with \(b>c\ge1\), was left open. For \(m=b+2c\), we derive a closed form for the quotient of the polynomial
 division, in terms of comb sums of stride \(3c\), and turn it into a reduction circuit with
 at most \(3m-c-3\) XOR gates and depth at most \(\lfloor (m-2)/(3c)\rfloor+4\). A second
 construction splits the computation of the intermediate sums into \(c\) independent chains and uses \(3m-3-N(b,c)\)
-XOR gates, where \(N(b,c)\) is the number of integers \(u\le b+c-1\) with \(\lfloor u/c\rfloor\equiv 2 \pmod 3\) (Theorem~\ref{thm:chain}); it is shorter whenever \(b\ge4c+1\). Both
+XOR gates, where \(N(b,c)\) is the number of integers \(u\) with \(1\le u\le b+c-1\) and \(\lfloor u/c\rfloor\equiv 2 \pmod 3\) (Theorem~\ref{thm:chain}); it is shorter whenever \(b\ge4c+1\). Both
 approach \(8m/3\) gates, at opposite ends of the range of \(c\). Members built from five
-small base pentanomials split into independent strips, and strip programs that a SAT solver
-proves optimal give shorter circuits. We verified both constructions symbolically
+small base pentanomials split into independent strips, and strip programs that a Boolean satisfiability (SAT) solver proves optimal give shorter circuits. We verified both constructions symbolically
 for all 201,117 members with \(m\le1100\). A census in this range
 found irreducible members in 720 degrees, 288 of them without irreducible trinomials. In
 the 405 degrees where both families have irreducible members, the reduction bounds of the
 second family are lower, by \(9.7\%\) on average. The first family has depth 3; with
-depth at most 4, the second still needs fewer gates in 292 of these degrees. At the NIST
-degrees 163 and 571, the best
+depth at most 4, the second still needs fewer gates in 292 of these degrees. At the degrees 163 and 571 of the National Institute of Standards and Technology (NIST), the best
 members need 440 and 1,528 XOR gates, against 571 and 2,003 for the NIST
 pentanomials.
 \end{abstract}
@@ -138,18 +136,18 @@ implementations.
 
 Although recent standardization efforts in elliptic curve cryptography have
 favored prime fields, binary fields remain relevant in several cryptographic
-constructions. NIST SP 800-186 retains prime-field curves, introduces Edwards
+constructions. NIST Special Publication (SP) 800-186 retains prime-field curves, introduces Edwards
 curves and deprecates the previously standardized binary-field curves
 \cite{SP800186,FIPS1865}. Those binary curves used trinomials of degrees $233$
 and $409$, and pentanomials of degrees $163$, $283$ and $571$. Outside elliptic
 curve cryptography, binary fields continue to appear in widely used algorithms
-and more recent proposals. AES uses $\F_{2^8}$ \cite{FIPS197}, while GCM
+and more recent proposals. The Advanced Encryption Standard (AES) uses $\F_{2^8}$ \cite{FIPS197}, while Galois/Counter Mode (GCM)
 performs authentication using a degree-$128$ pentanomial
 \cite{SP80038D,GueronKounavis2010}. Classic McEliece employs fields of degrees
 $12$ and $13$ \cite{ClassicMcEliece2022,McBits2013}, and the post-quantum
 signature scheme FAEST uses $\F_{2^\lambda}$ \cite{FAEST2023}. Towers of binary
 fields also appear in succinct argument systems \cite{DiamondPosen2025}. Beyond
-cryptography, Reed-Solomon and BCH codes provide further examples of
+cryptography, Reed-Solomon and Bose-Chaudhuri-Hocquenghem (BCH) codes provide further examples of
 applications in which efficient binary-field arithmetic is important
 \cite{Paar1997}.
 
@@ -214,8 +212,7 @@ XOR gates (\cref{thm:main,prop:depth,cor:mult}).
 
 \item We show that this construction is not optimal and give a second one, based
 on identities between sums of comb sums, which splits the computation of the intermediate sums into $c$
-independent chains. It uses exactly $3m-3-N(b,c)$ XOR gates, where $N(b,c)$ counts the integers
-$u\le b+c-1$ with $\lfloor u/c\rfloor\equiv2\pmod 3$ (\cref{thm:chain}); it improves on
+independent chains. It uses exactly $3m-3-N(b,c)$ XOR gates, where $N(b,c)$ counts the integers $u$ with $1\le u\le b+c-1$ and $\lfloor u/c\rfloor\equiv2\pmod 3$ (\cref{thm:chain}); it improves on
 $3m-c-3$ whenever $b\ge4c+1$, and approaches $\tfrac83m$ when $c$ is small. For
 several small members it matches the exact minima, or the best programs, found
 with a SAT solver (\cref{thm:chain,tab:exact}).
@@ -266,10 +263,10 @@ $\Ftm$ is a polynomial $D(x)=\sum_{j=0}^{2m-2}d_jx^j$, which can be written as
 Here $h_s=d_{m+s}$ are the coefficients of the high part $H$. Reduction modulo $f$
 produces $R(x)=D(x)\bmod f(x)$. Since reduction is a fixed
 $\F_2$-linear map, it can be represented by a matrix
-$R_f\in\F_2^{m\times(2m-1)}$. Column $j$ of this matrix contains the
-coefficients of $x^j\bmod f$. Thus, $R=R_f(d_0,\dots,d_{2m-2})^{\top}$, and each
+$M_f\in\F_2^{m\times(2m-1)}$. Column $j$ of this matrix contains the
+coefficients of $x^j\bmod f$. Thus, $\mathbf r=M_f\mathbf d$, where $\mathbf d=(d_0,\dots,d_{2m-2})^{\top}$ and $\mathbf r=(r_0,\dots,r_{m-1})^{\top}$, and each
 output bit $r_i$ is obtained by XORing the inputs indicated by the corresponding
-row of $R_f$.
+row of $M_f$.
 
 The implementation cost of this linear map depends on how the XOR operations are
 organized. A \emph{linear straight-line program} consists of instructions
@@ -277,7 +274,7 @@ $t\gets u\xor v$, where the operands are either input variables or previously
 computed values. Its length is the number of XOR gates, while its \emph{depth}
 is the maximum number of dependent gates along any computation path. Computing
 each output independently requires $\dX(f)=\sum_i(w_i-1)$ XOR gates, where $w_i$
-denotes the weight of row $i$ of $R_f$. We refer to this quantity as the
+denotes the weight of row $i$ of $M_f$. We refer to this quantity as the
 \emph{direct count}.
 
 A smaller circuit may be obtained by sharing intermediate sums among different
@@ -288,7 +285,7 @@ $y_0=t\xor x_3$ and $y_1=t\xor x_4$. Together with the two gates required for
 $y_2$, this gives a total of five gates.
 
 We denote by $\Red(f)$ the minimum number of XOR gates required by a linear
-straight-line program implementing $R_f$. Finding this minimum is NP-hard in
+straight-line program implementing $M_f$; for a general matrix $M$ over $\F_2$, $\Red(M)$ is defined in the same way, so $\Red(f)=\Red(M_f)$. Finding this minimum is NP-hard in
 general \cite{BMP2013}, which motivates the use of heuristic methods. Paar's
 greedy algorithm \cite{Paar1997} identifies the pair of operands occurring most
 frequently among the output expressions, computes that pair once, and replaces
@@ -296,7 +293,7 @@ its occurrences with a temporary variable. Boyar and Peralta
 \cite{BoyarPeralta2010} introduced a heuristic that also exploits cancellations
 arising from the identity $v\xor v=0$. Further improvements have been proposed,
 particularly for the linear layers of block ciphers
-\cite{Kranz2017,Banik2019,TanPeyrin2020, Xiang2020,SunYangLi2025}.
+\cite{Kranz2017,Banik2019,TanPeyrin2020, Xiang2020,Sun2025}.
 General reduction methods also exist for any low-weight modulus, including a
 fast reduction used for squaring \cite{NiehuesCP2018} and a reduction with
 logarithmic feedback depth for every monic modulus \cite{ZhouZhang2026}; the
@@ -333,7 +330,7 @@ costs are known in closed form. \Cref{tab:known} summarizes the results relevant
 to our comparison, including trinomials, equally spaced pentanomials, type I
 pentanomials \cite{RodriguezKoc2003,ReyhaniHasan2004,Imana2018}, general
 pentanomials with small middle exponents, and Banegas' first family. Type II
-pentanomials $x^m+x^{n+2}+x^{n+1}+x^n+1$ \cite{RodriguezKoc2003} are compared in
+pentanomials $x^m+x^{k+2}+x^{k+1}+x^k+1$ \cite{RodriguezKoc2003} are compared in
 \cref{sec:otherfamilies}.
 
 \begin{table*}[t]
@@ -354,8 +351,8 @@ equally spaced
   & $m=4c$
   & $\tfrac74m-1$
   & \cite{HasanWangBhargava1992,Banegas2015}\\
-type I pentanomial $x^m+x^{n+1}+x^n+x+1$
-  & $2\le n\le m/2-1$
+type I pentanomial $x^m+x^{k+1}+x^k+x+1$
+  & $2\le k\le m/2-1$
   & $3m-2$
   & \cite{ReyhaniHasan2004,BCP2019}\\
 pentanomial $x^m+x^{k_3}+x^{k_2}+x^{k_1}+1$
@@ -1393,7 +1390,7 @@ word-level formulation and the low-depth variant of the next section are based
 on \cref{alg:main}.
 
 The construction is also optimal in a restricted sense. We modeled one chain as
-a weighted MaxSAT problem whose programs may use the comb sums, the values $E$
+a weighted maximum satisfiability (MaxSAT) problem whose programs may use the comb sums, the values $E$
 and $P$, the shared pairs $Z_i$, and every identity of \cref{lem:chain} and
 \cref{thm:quotient}. For every chain length up to $1100$, the optimum equals
 the cost of \cref{alg:chain}, except for the shortest chains, with three
@@ -1477,7 +1474,7 @@ processor architecture, register width and representation of the field elements.
 When $b\le4c+1$, we have $\nu\le1$, and the reduction requires at most six
 shift-and-XOR operations. This includes the selected members of degrees $163$
 and $571$ discussed in \cref{sec:comparison}. The formulation can be used after
-carry-less polynomial multiplication, for example with \texttt{PCLMULQDQ}, or in
+carry-less polynomial multiplication, for example with the carry-less multiplication instruction \texttt{PCLMULQDQ}, or in
 bitsliced implementations. \Cref{sec:software} reports measurements of an
 implementation of the first kind.
 
@@ -1726,12 +1723,12 @@ with a SAT solver, using the encoding of \cite{Stoffelen2016}. The search is mad
 feasible by the following reduction to the high inputs.
 
 \begin{lemma}[Elimination of the low inputs]\label{lem:lowinputs}
-Let $f=f_{b,c}$ and let $R'$ be the reduction matrix of $f$ restricted to the
+Let $f=f_{b,c}$ and let $M'$ be the reduction matrix of $f$ restricted to the
 high inputs $h_0,\dots,h_n$, so that $r_i=d_i+\ell_i(h)$ with $\ell_i$ the
-$i$th row of $R'$. Then every $\ell_i$ is nonzero, and in the model of
+$i$th row of $M'$. Then every $\ell_i$ is nonzero, and in the model of
 \cref{sec:background},
 \[
-  \Red(f)=m+\Red(R').
+  \Red(f)=m+\Red(M').
 \]
 \end{lemma}
 
@@ -1743,24 +1740,24 @@ smallest index; it is at most $m-1-c\le n$, so the term is present. For $i<b$,
 $\ell_i=U_i\ne0$. For $i\ge b$, $\lambda(i-b)\le i-b<i-c=\lambda(i)$, so
 $h_{\lambda(i-b)}$ occurs in $U_{i-b}$ but not in $U_i$, and $\ell_i\ne0$.
 
-A circuit for $R'$ followed by one gate $r_i=d_i\xor\ell_i$ per output gives
-$\Red(f)\le m+\Red(R')$. Conversely, take any circuit for the reduction map.
+A circuit for $M'$ followed by one gate $r_i=d_i\xor\ell_i$ per output gives
+$\Red(f)\le m+\Red(M')$. Conversely, take any circuit for the reduction map.
 Each $d_i$ occurs only in $r_i$, and $r_i\ne d_i$ because $\ell_i\ne0$, so some
 gate receives $d_i$ directly. Setting $d_i=0$ turns that gate into a copy of its
 other operand (or into the constant $0$), so it can be removed without changing
 the outputs for $d_i=0$. Doing this for $i=0,\dots,m-1$ removes at least $m$
-gates and leaves a circuit for $R'$. Hence $\Red(f)\ge m+\Red(R')$.
+gates and leaves a circuit for $M'$. Hence $\Red(f)\ge m+\Red(M')$.
 \end{proof}
 
 The hypothesis $\ell_i\ne0$ matters: for a modulus whose reduction matrix had a
 zero high row, the corresponding output would cost no gate.
 The programs were found with CaDiCaL~1.5.3 through PySAT. Each value stated as
 optimal in \cref{tab:base,tab:exact} is backed by the program itself, checked
-symbolically against the reduction matrix, and by a DRAT certificate of
+symbolically against the reduction matrix, and by a deletion resolution asymmetric tautology (DRAT) certificate of
 unsatisfiability for one gate less, produced by CaDiCaL~3.0.1 and checked with
 drat-trim; a program with fewer gates can always be padded with unused gates, so
 this rules out every shorter program. Values without such a certificate are
-marked as upper bounds. The programs and the CNF instances are in the repository
+marked as upper bounds. The programs and the conjunctive normal form (CNF) instances are in the repository
 given at the end of the paper. The certificates, about $46$~MB compressed, are
 distributed as a release asset of the same repository; their SHA-256 hashes are
 recorded with the CNF instances, and a script checks them with drat-trim or
@@ -1826,7 +1823,7 @@ $\min\{3m-c-3,\,3m-3-N(b,c)\}$, and the minimizer usually has $c$ either close
 to $m/3$ or very small.
 
 For Banegas' first family, the corresponding bound is $3m-2$, independently of
-$b$ and $c$, except for the case $m=5c$. Thus, when comparing the
+$b$ and $c$, except for the members with $b=2c$, for which $m=5c$. Thus, when comparing the
 general bounds at the same degree, the second family offers a reduction of at
 least $c+1$ XOR gates.
 
@@ -1844,7 +1841,7 @@ which no irreducible trinomial exists.
 All costs compared in this section are costs of explicit constructions, or
 greedy counts where stated, and hence upper bounds on $\Red(f)$. A comparison
 of upper bounds does not by itself order the minima $\Red(f)$ of two families;
-it compares the best circuits known for each.
+it compares the best circuits evaluated for each family.
 
 For these degrees, \cref{fig:census} compares the reduction cost per bit,
 defined as the number of XOR gates divided by $m$, for the lowest-cost
@@ -1946,8 +1943,8 @@ reduction costs are $40$, $126$ and $384$ XOR gates, respectively.
 
 Banegas' first family is not the only family of pentanomials proposed for
 degrees without irreducible trinomials. We repeated the census for type I
-pentanomials $x^m+x^{n+1}+x^n+x+1$ and type II pentanomials
-$x^m+x^{n+2}+x^{n+1}+x^n+1$, with $n\le m/2-1$ \cite{RodriguezKoc2003}, and for
+pentanomials $x^m+x^{k+1}+x^k+x+1$ and type II pentanomials
+$x^m+x^{k+2}+x^{k+1}+x^k+1$, with $k\le m/2-1$ \cite{RodriguezKoc2003}, and for
 the class $x^m+x^{m-s}+x^{m-2s}+x^{m-3s}+1$ of \cite{ReyhaniHasan2004}. Each of
 these degrees also has an irreducible pentanomial with $k_3\le m/2$, whose
 reduction costs at most $4m-4$ XOR gates (\cref{tab:known}). For type I members we use the
@@ -2232,7 +2229,7 @@ family has depth $5$ or more.
 
 \begin{table}[t]
 \centering\small
-\caption{Second family against the first under a limit $D$ on the depth of
+\caption{Second family against the first under a limit $\tau$ on the depth of
 the reduction circuit, in the $405$ degrees with irreducible members of both
 families. The first family has depth $3$ in all of them. The depths of the second family refer to the circuits generated in this study. Saving: mean
 relative difference in gates to the best member of the first family, over the
@@ -2241,7 +2238,7 @@ degrees of the third column.}
 \begin{tabular}{@{}c r r r@{}}
 \toprule
     & degrees with a & of which with fewer gates & mean\\
-$D$ & circuit of depth $\le D$ & than the first family & saving\\
+$\tau$ & circuit of depth $\le\tau$ & than the first family & saving\\
 \midrule
 $3$  & $2$   & $2$   & $4.7\%$\\
 $4$  & $294$ & $292$ & $8.9\%$\\
@@ -2317,7 +2314,7 @@ trials of a run; the runs differ only in the schedule described in
 \cref{sec:software}. Gate counts are the smaller of the bounds of
 \cref{thm:main,thm:chain} for second-family members, $3m-2$ for first-family
 members, $2m-2$ for trinomials, and the Conta-XOR counts of \cref{tab:nist} for
-NIST pentanomials. For second-family members, $\nu=\lceil\log_2((n+1)/(3c))\rceil$
+NIST pentanomials. The column \emph{best XOR bound} reports the smallest gate count among the evaluated bit-level constructions. The timings use the word-level formulation of \cref{cor:word}, which is based on Algorithm~1, so for some members the gate count and the timing refer to different constructions. For second-family members, $\nu=\lceil\log_2((n+1)/(3c))\rceil$
 as in \cref{cor:word}; first-family members use no comb sums, so their $\nu$
 is entered as $0$. The lowest value in each column and degree is in bold.}
 \label{tab:software}
@@ -2326,7 +2323,7 @@ is entered as $0$. The lowest value in each column and degree is in bold.}
 \toprule
  & & & & \multicolumn{2}{c}{reduction} & \multicolumn{2}{c}{squaring}\\
 \cmidrule(lr){5-6}\cmidrule(l){7-8}
-$m$ & polynomial & gates & $\nu$ & clang & gcc & clang & gcc\\
+$m$ & polynomial & best XOR bound & $\nu$ & clang & gcc & clang & gcc\\
 \midrule
 163 & second $(71,46)$ & 440 & 1 & 11.1 & 8.0 & 31.8 & 24.9\\
     & first $(74,15)$ & 487 & 0 & \textbf{7.8} & 8.1 & 23.1 & 23.8\\
