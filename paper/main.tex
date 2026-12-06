@@ -40,6 +40,8 @@
 \newtheorem{remark}[theorem]{Remark}
 \crefname{observation}{Observation}{Observations}
 \Crefname{observation}{Observation}{Observations}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
 
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Ftm}{\F_{2^m}}
@@ -249,7 +251,7 @@ Comparisons with Conta-XOR and other polynomial families are presented in
 \cref{sec:conclusion}.
 
 % ==================================================================
-A Supplementary Material file accompanies this paper. It contains the proofs of \cref{thm:chain,cor:word,prop:lowdepth,lem:lowinputs,prop:specirr}, which are stated in this paper and proved in Sections~S1 to~S4 of the Supplementary Material. It also contains Tables~S1 and~S2 and Figures~S1 and~S2, which are referred to in the text where they are relevant.
+A Supplementary Material file accompanies this paper. It contains the proofs of \cref{thm:chain,cor:word,prop:lowdepth,lem:lowinputs,prop:specirr}, which are stated in this paper and proved in Sections~S1 to~S4 of the Supplementary Material. It also contains Tables~S1 and~S2 and Figs.~S1 and~S2, which are referred to in the text where they are relevant.
 
 \section{Background}\label{sec:background}
 % ==================================================================
@@ -357,8 +359,8 @@ type I pentanomial $x^m+x^{\eta+1}+x^\eta+x+1$
   & $2\le\eta\le m/2-1$
   & $3m-2$
   & \cite{ReyhaniHasan2004,BCP2019}\\
-pentanomial $x^m+x^{\eta_3}+x^{\eta_2}+x^{\eta_1}+1$
-  & $\eta_3\le m/2$
+pentanomial $x^m+x^{e_3}+x^{e_2}+x^{e_1}+1$
+  & $e_3\le m/2$
   & $4m-4$
   & \cite{ReyhaniHasan2004}\\
 Banegas' first family
@@ -574,7 +576,7 @@ uses $3\kappa-c'$ gates.
 \end{proof}
 
 
-Figure~S1 of the Supplementary Material shows the strips of $f_{6,3}$. \Cref{rem:strips}(ii) says that the closed form for $f$ is the closed form for
+Fig.~S1 of the Supplementary Material shows the strips of $f_{6,3}$. \Cref{rem:strips}(ii) says that the closed form for $f$ is the closed form for
 $G$ applied once per strip. For a program that respects this decomposition, any
 saving over $3m-c-3$ must therefore come from a strip, that is, from a reduction
 modulo $G$ that is shorter than the closed form. We do not claim that
@@ -727,7 +729,7 @@ For $t\ge0$, define
   C_t=\sum_{\zeta\ge0,\ t+3c\zeta\le n}h_{t+3c\zeta}.
 \]
 Thus, $C_t$ is the sum of the high coefficients with indices congruent to $t$
-modulo $3c$ and not smaller than $t$ (see Figure~S2 of the Supplementary Material). In particular,
+modulo $3c$ and not smaller than $t$ (see Fig.~S2 of the Supplementary Material). In particular,
 $C_t=0$ for $t>n$, and
 \[
   C_t=h_t+C_{t+3c}.
@@ -884,7 +886,7 @@ This formulation also reduces the number of intermediate operations. In
 $U_k=q_k+q_{k-c}$, the common comb sum $C_k$ cancels, leaving two comb sums and
 at most one additional high coefficient.
 
-Figure~S2 of the Supplementary Material illustrates this cancellation for $b=11$ and $c=2$. In this
+Fig.~S2 of the Supplementary Material illustrates this cancellation for $b=11$ and $c=2$. In this
 case,
 \[
   q_2=C_2+C_4,\qquad
@@ -1825,9 +1827,9 @@ reduction costs are $40$, $126$ and $384$ XOR gates, respectively.
 Banegas' first family is not the only family of pentanomials proposed for
 degrees without irreducible trinomials. We repeated the census for type I
 pentanomials $x^m+x^{\eta+1}+x^\eta+x+1$ and type II pentanomials
-$x^m+x^{\eta+2}+x^{\eta+1}+x^\eta+1$, with $\eta\le m/2-1$ \cite{RodriguezKoc2003}, and for
+$x^m+x^{\eta+2}+x^{\eta+1}+x^\eta+1$, with $2\le\eta\le m/2-1$ and $1\le\eta\le m/2-1$, respectively \cite{RodriguezKoc2003}, and for
 the class $x^m+x^{m-\varrho}+x^{m-2\varrho}+x^{m-3\varrho}+1$ of \cite{ReyhaniHasan2004}. Each of
-these degrees also has an irreducible pentanomial with $\eta_3\le m/2$, whose
+these degrees also has an irreducible pentanomial with $e_3\le m/2$, whose
 reduction costs at most $4m-4$ XOR gates (\cref{tab:known}). For type I members we use the
 bound $3m-2$ of \cref{tab:known}. For type II members we use the greedy count,
 the same measure as for the NIST pentanomials in \cref{tab:nist}, minimized over
@@ -1860,7 +1862,7 @@ second family (this paper) & \cref{thm:main,thm:chain}, \eqref{eq:specialbound} 
 Banegas' first family & $3m-2$, $\tfrac{12}5m-1$ \cite{BCP2019} & $229$ & $2.99$ & $176$ & $9.7\%$\\
 type I & $3m-2$ \cite{ReyhaniHasan2004,BCP2019} & $361$ & $2.99$ & $204$ & $9.5\%$\\
 type II & greedy count & $318$ & $3.73$ & $183$ & $27.0\%$\\
-pentanomial with $\eta_3\le m/2$ & $4m-4$ \cite{ReyhaniHasan2004} & $502$ & $3.98$ & $288$ & $32.1\%$\\
+pentanomial with $e_3\le m/2$ & $4m-4$ \cite{ReyhaniHasan2004} & $502$ & $3.98$ & $288$ & $32.1\%$\\
 \bottomrule
 \end{tabular}
 \end{table*}
