@@ -6,7 +6,7 @@ Input: the text output of bench.c, whose table has the columns
     field  m  gates  op  min  p25  median  p75  max  IQR%  ins/op  raw/op
 
 Modes
-  --paper                 Table 12 of the paper: for each field and operation
+  --paper                 Table 10 of the paper: for each field and operation
                           (red = independent reduction, sqr+red = one step of a
                           squaring chain), the median over the function
                           placements (layout/results-<compiler>-L*.txt) of the
@@ -82,7 +82,7 @@ def paper(args):
     data = collect("layout/results-*-L*.txt")
     if not data:
         sys.exit("no layout/results-*-L*.txt files; run `make layouts` first")
-    print("# Table 12: median over placements of the minimum over trials (range over placements)")
+    print("# Table 10: median over placements of the minimum over trials (range over placements)")
     print(f"{'m':>4} {'field':<18} {'op':<8} {'clang':>22} {'gcc':>22}")
     for m, field in TABLE12_FIELDS:
         for op in ("red", "sqr+red"):

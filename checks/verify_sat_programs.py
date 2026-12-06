@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the optimal (and best-found) programs of Tables 2 and 5 stored in
+"""Checks the optimal (and best-found) programs of Tables 2 and 4 stored in
 data/sat/programs.json, and the CNF files listed in data/sat/evidence.json.
 
 * every program is evaluated symbolically (one bitmask per input coefficient) and
@@ -26,7 +26,7 @@ def matrix(k, ex, N):
             if col[i]: rows[i] |= 1 << j
     return rows
 
-# values stated in Tables 2 and 5
+# values stated in Tables 2 and 4
 paper = {'f_2_1': 6, 'f_3_1': 10, 'f_4_1': 14, 'f_5_1': 16, 'f_3_2': 16, 'f_6_1': 19,
          'f_5_2': 21, 'f_7_1': 22, 'f_8_1': 24, 'f_7_2': 27, 'f_9_1': 27,
          'R1_f_2_1': 7, 'R1_f_3_1': 12, 'R1_f_4_1': 15, 'R1_f_5_1': 18, 'R1_f_3_2': 18}

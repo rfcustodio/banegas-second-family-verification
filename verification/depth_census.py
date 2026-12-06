@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Area and depth of explicit reduction circuits of the two Banegas families (Section IX-F,
-Table 11).
+Table 9).
 
 For every irreducible member with m <= 1100 the script builds the circuits below as
 straight-line programs of two-input XOR gates, checks every output symbolically against the

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Table 10 (Section IX-E): XOR gates of a full multiplier and of a squaring at degrees 163
+"""Table 8 (Section IX-E): XOR gates of a full multiplier and of a squaring at degrees 163
 and 571, for EVERY irreducible member of the two families (read from data/fam2_irr.txt and
 data/fam1_irr.txt) and for the NIST pentanomial. Product: schoolbook ((m-1)^2 XOR) or the
 recursive Karatsuba multiplier of karatsuba.py (built explicitly and tested on random

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks Table 10 and the percentages of Section IX-E (full multiplier and squaring at
+"""Checks Table 8 and the percentages of Section IX-E (full multiplier and squaring at
 degrees 163 and 571) from data/multiplier.json, written by verification/multiplier.py
 (which builds the Karatsuba product and runs the greedy count of the squaring reductions).
 Since v23 the table lists EVERY irreducible member of the two families at these degrees,
@@ -25,11 +25,11 @@ T10 = {'163 second (71,46)': (440, 26684, 12441, 173), '163 first (74,15)': (487
        '571 second (207,182)': (1528, 326428, 92231, 649), '571 second (359,106)': (1604, 326504, 92307, 570),
        '571 second (527,22)': (1534, 326434, 92237, 570), '571 first (218,135)': (1711, 326611, 92414, 679),
        '571 NIST': (2003, 326903, 92706, 861)}
-expect('rows of Table 10', sorted(R), sorted(T10))
+expect('rows of Table 8', sorted(R), sorted(T10))
 for k, want in T10.items():
     red, sch, kar, sq, sqr = R[k]
     m = int(k.split()[0])
-    expect(f'Table 10, {k}', (red, sch, kar, sq), want)
+    expect(f'Table 8, {k}', (red, sch, kar, sq), want)
     expect('  consistency: schoolbook = (m-1)^2 + reduction, Karatsuba = product + reduction', (sch - red, kar - red), ((m - 1) ** 2, K[m][0]))
 # the table lists exactly the irreducible members of the census
 def members(fn, m): return {tuple(map(int, l.split()))[1:] for l in open(ROOT / 'data' / fn) if l.split() and int(l.split()[0]) == m}

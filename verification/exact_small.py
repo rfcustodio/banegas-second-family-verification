@@ -1,4 +1,4 @@
-"""Exact minima of Table 5 (SAT): for each member, test the closed form minus 1 and 2 gates.
+"""Exact minima of Table 4 (SAT): for each member, test the closed form minus 1 and 2 gates.
 Red(f) = m + Red(R'), where R' is the reduction matrix restricted to the high inputs."""
 import time
 exec(open('slp_sat.py').read().split("if __name__ == '__main__':")[0])

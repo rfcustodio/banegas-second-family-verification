@@ -1,4 +1,4 @@
-"""Regenerates paper/fig_gain.pdf (Figure 2) and paper/fig_census.pdf (Figure 3)
+"""Regenerates paper/fig_gain.pdf (Figure 1) and paper/fig_census.pdf (Figure 2)
 from data/paar150.txt and data/census_alg2.json (written by algorithm2/census_alg2.py).
 Requires matplotlib.  Usage: python3 generator/make_figures.py"""
 import json, matplotlib
@@ -12,7 +12,7 @@ plt.rcParams.update({'font.size': 9, 'axes.edgecolor': '#bdbcb6', 'xtick.color':
                      'axes.spines.top': False, 'axes.spines.right': False, 'font.family': 'serif', 'pdf.fonttype': 42})
 spec = lambda b, c: b in (2*c, 3*c, 4*c, 5*c) or 2*b == 3*c          # Definition 3
 
-# Figure 2: Conta-XOR count minus the closed form, generic members with m <= 150
+# Figure 1: Conta-XOR count minus the closed form, generic members with m <= 150
 R = [list(map(int, l.split())) for l in open(DATA / 'paar150.txt')]
 G = [r for r in R if not spec(r[2], r[3])]
 fig, ax = plt.subplots(figsize=(6.2, 2.7))
@@ -25,7 +25,7 @@ cb = fig.colorbar(sc, ax=ax, pad=0.01); cb.set_label('$m$', fontsize=8); cb.outl
 ax.set_ylim(-4, 120)
 fig.tight_layout(); fig.savefig(PAPER / 'fig_gain.pdf'); plt.close(fig)
 
-# Figure 3: cost per bit of the best member of each family, degrees without irreducible trinomials
+# Figure 2: cost per bit of the best member of each family, degrees without irreducible trinomials
 J = json.load(open(DATA / 'census_alg2.json'))
 F2 = {int(k): v for k, v in J['F2'].items()}; F2o = {int(k): v for k, v in J['F2_alg1'].items()}
 F1 = {int(k): v for k, v in J['F1'].items()}; T = set(J['T'])

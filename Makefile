@@ -36,9 +36,11 @@ depth:            ## rebuild and check every circuit of Section IX-F, regenerate
 figures:          ## regenerate Figures 2 and 3 (needs matplotlib)
 	$(PY) generator/make_figures.py
 
-paper:            ## compile paper/main.pdf
+paper:            ## compile paper/main.pdf and paper/supplement.pdf
 	cd paper && pdflatex -interaction=nonstopmode main && bibtex main && \
 	pdflatex -interaction=nonstopmode main && pdflatex -interaction=nonstopmode main
+	cd paper && pdflatex -interaction=nonstopmode supplement && bibtex supplement && \
+	pdflatex -interaction=nonstopmode supplement && pdflatex -interaction=nonstopmode supplement
 
 data:             ## regenerate data/ from scratch (needs a C compiler; about 20 min)
 	gcc -O2 -o xorred generator/xorred.c

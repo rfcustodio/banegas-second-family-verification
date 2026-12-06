@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks Section IX-F and Table 11 (depth of the reduction circuits) from
+"""Checks Section IX-F and Table 9 (depth of the reduction circuits) from
 data/depth_members.csv and data/depth_census.csv, written by verification/depth_census.py
 (which builds every circuit and checks it symbolically; about 4 minutes).
 Standard library only.  Usage: python3 checks/compare_depth.py"""
@@ -31,10 +31,10 @@ for r in C:
     for D in (3, 4, 5, 6, 8, 12):
         xs = [g for g, d in c2 if d <= D]; good &= r[f'f2_min_gates_depth_le_{D}'] == (str(min(xs)) if xs else '')
 expect('depth_census.csv agrees with depth_members.csv', good, True)
-# the first-family and second-family minima agree with the census of Table 6
+# the first-family and second-family minima agree with the census of Table 5
 import json
 J = json.load(open(ROOT / 'data' / 'census_alg2.json'))
-expect('minimum gates per degree agree with data/census_alg2.json (Table 6)',
+expect('minimum gates per degree agree with data/census_alg2.json (Table 5)',
        all(int(r['f2_min_gates']) == J['F2'][r['m']][0] and (r['f1_min_gates'] == '' or int(r['f1_min_gates']) == J['F1'][r['m']][0]) for r in C), True)
 S = [r for r in C if r['f1_min_gates']]
 expect('degrees with irreducible members of both families', len(S), 405)
@@ -46,9 +46,9 @@ T11 = {3: (2, 2, '4.7'), 4: (294, 292, '8.9'), 5: (363, 346, '8.2'), 6: (384, 36
 for D, want in T11.items():
     sv = [100 * (int(r['f1_min_gates']) - int(r[f'f2_min_gates_depth_le_{D}'])) / int(r['f1_min_gates']) for r in S if r[f'f2_min_gates_depth_le_{D}']]
     pos = [s for s in sv if s > 0]
-    expect(f'Table 11, D = {D}: degrees, with fewer gates, mean saving (%)', (len(sv), len(pos), f'{sum(pos)/len(pos):.1f}'), want)
+    expect(f'Table 9, D = {D}: degrees, with fewer gates, mean saving (%)', (len(sv), len(pos), f'{sum(pos)/len(pos):.1f}'), want)
 sv = [100 * (int(r['f1_min_gates']) - int(r['f2_min_gates'])) / int(r['f1_min_gates']) for r in S]
-expect('Table 11, no limit', (len(sv), sum(s > 0 for s in sv), f'{sum(sv)/len(sv):.1f}'), (405, 405, '9.7'))
+expect('Table 9, no limit', (len(sv), sum(s > 0 for s in sv), f'{sum(sv)/len(sv):.1f}'), (405, 405, '9.7'))
 def front(m):
     cs = sorted({(int(r['gates']), int(r['depth'])) for r in f2 if r['m'] == str(m)})
     return [x for x in cs if not any(y != x and y[0] <= x[0] and y[1] <= x[1] for y in cs)]

@@ -40,7 +40,7 @@
 typedef void (*bin_t)(uint64_t*, const uint64_t*, const uint64_t*);
 typedef void (*un_t )(uint64_t*, const uint64_t*);
 
-/* gates: XOR gates of the best known reduction circuit, as in Tables 9 and 10
+/* gates: XOR gates of the best known reduction circuit, as in Tables 7 and 8
  * of the paper (second family: better of Theorems 8 and 13; first family:
  * 3m-2 [BCP2019]; NIST pentanomials: Conta-XOR; trinomials: 2m-2). The
  * software kernels of the second family follow Corollary 16 in all cases. */
