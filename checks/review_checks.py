@@ -7,7 +7,7 @@
    mod y^{m-1}, for all members with m <= 200, and the quotient read from it
    equals the quotient of the division, for random dividends.
 3. Special members at m = 20, 100, 500: strip bound 7m/4-1 versus 2m-2, and
-   existence of an irreducible trinomial in each of the 15 degrees of Table 8.
+   existence of an irreducible trinomial in each of the 15 degrees of Table S2.
 4. Word-level doubling steps nu versus ceil(log2(m/c)) (Zhou and Zhang).
 Usage: python3 checks/review_checks.py [MMAX]   (default 1100; the quick checks use 300)
 """
@@ -110,7 +110,7 @@ ok &= fails == 0
 degs = [5, 6, 18, 20, 42, 54, 100, 126, 155, 162, 294, 378, 486, 500, 882]
 notri = [m for m in degs if not any(irreducible((1 << m) | (1 << k) | 1)
                                     for k in range(1, m // 2 + 1))]
-print(f"[3] degrees of Table 8 without irreducible trinomial: {notri}")
+print(f"[3] degrees of Table S2 without irreducible trinomial: {notri}")
 for m in (20, 100, 500):
     print(f"    m={m}: 7m/4-1={7*m//4-1}  2m-2={2*m-2}")
 ok &= not notri and all(7 * m // 4 - 1 < 2 * m - 2 for m in (20, 100, 500))

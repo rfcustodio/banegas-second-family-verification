@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cross-checks the two independent irreducibility censuses for 5 <= m <= 1100 and
-recomputes Table 6 and the numbers of Section IX from the authors' census.
+recomputes Table 5 and the numbers of Section IX from the authors' census.
 
   authors' census     : data/fam2_irr.txt, data/fam1_irr.txt, data/tri.txt
                         (produced by generator/xorred.c, word-level Rabin test in C)
@@ -8,7 +8,7 @@ recomputes Table 6 and the numbers of Section IX from the authors' census.
                         (produced by independent/censo_table3.py, pure Python)
 
 The two censuses were written separately, in different languages; agreement on every
-(m, b, c) is strong evidence that the irreducibility lists behind Table 6 are right.
+(m, b, c) is strong evidence that the irreducibility lists behind Table 5 are right.
 Usage: python3 checks/compare_censuses.py
 """
 import json, sys
@@ -37,7 +37,7 @@ for name, A, B in (('second family', F2, J2), ('first family', F1, J1)):
 same = T == JT; ok &= same
 print(f"trinomials: authors {len(T)} degrees, independent {len(JT)} -> {'IDENTICAL' if same else 'DIFFERENT'}")
 
-# ---- Table 6 from the authors' census
+# ---- Table 5 from the authors' census
 # Second family: generic members cost min(3m-c-3, 3m-3-N(b,c)) (Theorems 8 and 13); special
 # members cost the strip bound (2) with the optimal values of Table 2. First family: 3m-2,
 # or 12m/5-1 when b = 2c.

@@ -29,77 +29,14 @@
 
 \begin{document}
 \title{Supplementary Material:\\ Efficient Closed-Form Reduction for Banegas' Second Family of Pentanomials}
-\author{}
+\author{Marcos Tomaszewski$^{1}$, Ricardo Cust\'odio$^{1}$, Gustavo Banegas$^{2}$, and Daniel Panario$^{3}$\\[4pt]
+\small $^{1}$Laborat\'orio de Seguran\c{c}a em Computa\c{c}\~ao (LabSEC), Universidade Federal de Santa Catarina,\\ \small Florian\'opolis, SC, Brazil\\
+\small $^{2}$ECLAIR Team, Inria Saclay, CNRS, and LIX, \'Ecole Polytechnique,\\ \small Institut Polytechnique de Paris, Palaiseau, France\\
+\small $^{3}$School of Mathematics and Statistics, Carleton University, Ottawa, ON, Canada}
 \date{}
 \maketitle
 
 This Supplementary Material accompanies the paper. It contains the proofs that were moved out of the main text to meet the page limit, together with Tables~S1 and~S2 and Figures~S1 and~S2. Items are numbered as in the main text unless they carry the prefix S.
-
-\section{Proof of Theorem 7 (closed-form quotient)}
-
-\begin{proof}
-Let $\tilde q_j$ denote the right-hand side of (6), extended to
-all $j\ge0$. By definition, $\tilde q_j=0$ for $j>n$.
-
-We verify that $\tilde q_j$ satisfies (5). Substitution gives
-\begin{align*}
-&\tilde q_j+\tilde q_{j+c}
- +\tilde q_{j+2c}+\tilde q_{j+b+c}\\
-&\quad=
- (C_j+C_{j+c}+h_{j+b+c})\\
-&\qquad+
- (C_{j+c}+C_{j+2c}+h_{j+b+2c})\\
-&\qquad+
- (C_{j+2c}+C_{j+3c}+h_{j+b+3c})\\
-&\qquad+
- (C_{j+b+c}+C_{j+b+2c}
-  +h_{j+2b+2c}).
-\end{align*}
-
-Since $b+2c=m>n$, the terms $h_{j+b+2c}$, $h_{j+b+3c}$, $h_{j+2b+2c}$ and
-$C_{j+b+2c}$ vanish. The terms $C_{j+c}$ and $C_{j+2c}$ each occur twice and
-therefore cancel over $\F_2$.
-
-Furthermore, $C_{j+b+c}=h_{j+b+c}$, since $j+b+4c>n$. These two terms also
-cancel, leaving
-\[
-  C_j+C_{j+3c}=h_j,
-\]
-which is the relation $C_j=h_j+C_{j+3c}$ of Definition 6.
-Hence $\tilde q_j$ satisfies (5). As the recurrence is triangular and
-has a unique solution with $q_j=0$ for $j>n$, we obtain $\tilde q_j=q_j$,
-proving (6).
-
-For (7), consider first $0\le k<c$. Since $q_{k-c}=0$, we have
-$U_k=q_k$, giving the first case.
-
-For $k\ge c$, (6) applied to $j=k$ and to $j=k-c$ gives
-\begin{align*}
- q_k&=C_k+C_{k+c}+h_{k+b+c},\\
- q_{k-c}&=C_{k-c}+C_k+h_{k+b}.
-\end{align*}
-Hence
-\begin{align*}
- U_k
- &=q_k+q_{k-c}\\
- &=(C_k+C_{k+c}+h_{k+b+c})\\
- &\quad +(C_{k-c}+C_k+h_{k+b}).
-\end{align*}
-The two occurrences of $C_k$ cancel, and $k+b+c\ge b+2c=m>n$, so
-$h_{k+b+c}=0$. Therefore,
-\[
-  U_k=C_{k-c}+C_{k+c}+h_{k+b}.
-\]
-
-Finally, substituting $S=\{c,b,b+c\}$ into (4) gives
-\begin{align*}
- r_i
- &=d_i+q_i+q_{i-c}+q_{i-b}
-   +q_{i-b-c}\\
- &=d_i+U_i+U_{i-b},
-\end{align*}
-which proves (8).
-\end{proof}
 
 \section{Proof of Theorem 13 (chain construction)}
 
@@ -137,8 +74,8 @@ cost $m+2c$, as in Theorem 8. The total is
 
 \emph{The count $N(b,c)$.} The integers $z$ with $\lfloor z/c\rfloor\equiv2
 \pmod3$ form the blocks $[2c,3c-1]$, $[5c,6c-1]$, and so on, of $c$ integers
-each. Writing $b+c=3c\eta+\xi$ with $0\le\xi<3c$, the range $1\le z\le b+c-1$
-contains $\eta$ complete blocks and $\max(0,\xi-2c)$ elements of the next one.
+each. Writing $b+c=3c\psi+\xi$ with $0\le\xi<3c$, the range $1\le z\le b+c-1$
+contains $\psi$ complete blocks and $\max(0,\xi-2c)$ elements of the next one.
 If $b<2c$, then $b+c-1<3c-1$ and $N=b-c<c$. If $2c\le b\le4c$, the first
 block is complete and the second is not reached, so $N=c$. If $b\ge4c+1$, then
 $b+c-1\ge5c$ and $N\ge c+1$. Finally, $N\ge(b+c-2c)/3=(b-c)/3$, and
@@ -149,7 +86,7 @@ $b-c=m-3c$ gives $3m-3-N\le\tfrac83m+c-3$.
 
 \noindent\textbf{Corollary 16.}
 \begin{proof}
-The coefficient of $x^t$ in $\sum_{\zeta\ge0}(H\gg3c\ell)$ is the comb sum $C_t$. The
+The coefficient of $x^t$ in $\sum_{\zeta\ge0}(H\gg3c\zeta)$ is the comb sum $C_t$. The
 expression for $Q$ follows from (6), while $U=(1+x^c)Q$ and the
 expression for the remainder follow from (8).
 
@@ -247,7 +184,7 @@ Total & & $40=3m-c-3$\\
 
 \begin{table}[t]
 \centering\small
-\caption{Irreducible special members with $5\le m\le1100$. Closed form:
+\caption{Irreducible special members with $5\le m\le1{,}100$. Closed form:
 $3m-c-3$ (Theorem 8); strips: bound (2) with
 Table 2; generic: best irreducible generic member of the same degree,
 with the better of Theorem 8 and Theorem 13.}
@@ -268,10 +205,10 @@ $126$ & $f_{4,1}$ & $21$  & $354$     & $\mathbf{314}$     & none\\
 $155$ & $f_{3,1}$ & $31$  & $431$     & $\mathbf{370}$     & $411$\\
 $162$ & $f_{4,1}$ & $27$  & $456$     & $\mathbf{404}$     & $439$\\
 $294$ & $f_{4,1}$ & $49$  & $830$     & $\mathbf{734}$     & none\\
-$378$ & $f_{4,1}$ & $63$  & $1,068$  & $\mathbf{944}$    & $1,026$\\
-$486$ & $f_{4,1}$ & $81$  & $1,374$  & $\mathbf{1,214}$  & $1,333$\\
-$500$ & $f_{2,1}$ & $125$ & $1,372$  & $\mathbf{874}$     & $1,342$\\
-$882$ & $f_{4,1}$ & $147$ & $2,496$  & $\mathbf{2,204}$  & none\\
+$378$ & $f_{4,1}$ & $63$  & $1{,}068$  & $\mathbf{944}$    & $1{,}026$\\
+$486$ & $f_{4,1}$ & $81$  & $1{,}374$  & $\mathbf{1{,}214}$  & $1{,}333$\\
+$500$ & $f_{2,1}$ & $125$ & $1{,}372$  & $\mathbf{874}$     & $1{,}342$\\
+$882$ & $f_{4,1}$ & $147$ & $2{,}496$  & $\mathbf{2{,}204}$  & none\\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -1,4 +1,4 @@
-"""Figure 3 (fig_census.pdf): cost per bit of the best member of each family in degrees
+"""Figure 2 (fig_census.pdf): cost per bit of the best member of each family in degrees
 without irreducible trinomials. Reads data/census_alg2.json (written by
 census_alg2.py)."""
 import json, matplotlib, os

@@ -19,7 +19,7 @@
 #                   the median over the placements of the minimum over the
 #                   trials (column "median" of the "min" blocks).
 #   make summary    the minima of the four builds side by side
-#   make paper      the body of Table 12 and every number quoted in
+#   make paper      the body of Table 10 and every number quoted in
 #                   Section IX-G, from the layout runs and the -vec builds
 #   make recurrence-571-22  optional high-to-low comb variant of f_(527,22):
 #                   eight shuffled placements, summaries and raw samples

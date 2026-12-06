@@ -1,4 +1,4 @@
-# Table 12: median over placements of the minimum over trials (range over placements)
+# Table 10: median over placements of the minimum over trials (range over placements)
    m field              op                        clang                    gcc
  163 second(71,46)      red         11.1 [  11.0,  11.2]     8.0 [   7.9,   8.2]
  163 second(71,46)      sqr+red     31.8 [  31.7,  32.0]    24.9 [  24.9,  25.1]

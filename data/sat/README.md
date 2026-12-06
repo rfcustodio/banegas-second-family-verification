@@ -1,8 +1,8 @@
-# `data/sat/`: evidence for the SAT results (Tables 2 and 5)
+# `data/sat/`: evidence for the SAT results (Tables 2 and 4)
 
 | File | Content |
 |---|---|
-| `programs.json` | The program found at the stated number of gates for each instance: 11 members of Table 5 (`f_b_c`) and the 5 strip programs `R1` of Table 2 (`R1_f_b_c`). Gates are written `t = u ^ v`; inputs `d0, d1, ...` are the coefficients of the dividend; each output `r_i = d_i ^ ...`. |
+| `programs.json` | The program found at the stated number of gates for each instance: 11 members of Table 4 (`f_b_c`) and the 5 strip programs `R1` of Table 2 (`R1_f_b_c`). Gates are written `t = u ^ v`; inputs `d0, d1, ...` are the coefficients of the dividend; each output `r_i = d_i ^ ...`. |
 | `*_K<k>.cnf.gz` | DIMACS CNF (gzip) stating that `R'` has a program with `k - (number of outputs)` gates, so that the complete reduction would need `k` gates, one less than the stated optimum. All 12 are unsatisfiable. |
 | `evidence.json` | Per instance: sizes, CNF variables and clauses, SHA-256 of each CNF and of its DRAT proof, solver times, tool versions, and the drat-trim verdict. |
 

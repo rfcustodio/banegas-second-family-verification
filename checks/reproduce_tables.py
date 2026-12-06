@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recomputes Table 4 and Table 9 of the paper, and the numbers quoted in the abstract
+"""Recomputes Table 3 and Table 7 of the paper, and the numbers quoted in the abstract
 and in Section IX, using the authors' generator (generator/fam2.py), the Conta-XOR
 implementation (generator/contaxor.py) and the census lists in data/.
 Usage: python3 checks/reproduce_tables.py      (about 1 minute)
@@ -22,7 +22,7 @@ def expect(label, got, want):
     good = got == want; ok_all &= good
     print(f"  {'ok ' if good else 'BAD'} {label}: {got}" + ('' if good else f'  (paper: {want})'))
 
-print('Table 4 (members of the second family at the NIST degrees)')
+print('Table 3 (members of the second family at the NIST degrees)')
 T2 = [  # m, b, c, dXOR, CX, 3m-c-3, depth   (values printed in the paper)
     (163, 71, 46, 649, 461, 440, 4), (233, 83, 75, 866, 688, 621, 4), (233, 201, 16, 1687, 680, 680, 7),
     (409, 179, 115, 1642, 1160, 1109, 4), (409, 265, 72, 1823, 1152, 1152, 4),
@@ -80,7 +80,7 @@ for m, b, c in sorted(spec):
     gens = [min(3 * m - cc - 3, 3 * m - 3 - Nc(bb, cc)) for mm, bb, cc in F2all
             if mm == m and (bb // gcd(bb, cc), cc // gcd(bb, cc)) not in BASE]
     got[m] = (3 * m - c - 3, (g - 1) * R1 + R2, min(gens) if gens else None)
-expect('Table 8: closed form, strip bound and best generic member (15 rows)', got, T7)
+expect('Table S2: closed form, strip bound and best generic member (15 rows)', got, T7)
 pct = lambda new, old: round(100 * (old - new) / old, 1)
 expect('savings vs NIST at 163 / 571 (%)', (pct(440, 571), pct(1528, 2003)), (22.9, 23.7))
 expect('savings vs first family at 163 / 571 (%)', (pct(440, 487), pct(1528, 1711)), (9.7, 10.7))

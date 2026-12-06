@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recomputes Table 7 and the numbers of Section IX-C (comparison with type I, type II and
+"""Recomputes Table 6 and the numbers of Section IX-C (comparison with type I, type II and
 general pentanomials over the 502 degrees 5 <= m <= 1100 without irreducible trinomials)
 from the census files in data/. Type II costs are greedy counts, read from
 data/other_families.json (written by verification/other_families.py, which runs the
@@ -34,7 +34,7 @@ def expect(label, got, want):
     good = got == want; ok &= good
     print(f"  {'ok ' if good else 'BAD'} {label}: {got}" + ('' if good else f'  (paper: {want})'))
 S = C['second']
-print('Table 7 (degrees, XORs per bit, shared degrees, second cheaper, mean saving %)')
+print('Table 6 (degrees, XORs per bit, shared degrees, second cheaper, mean saving %)')
 paper = {'second': (288, 2.70), 'first': (229, 2.99, 176, 176, 9.7), 'type I': (361, 2.99, 204, 204, 9.5),
          'type II': (318, 3.73, 183, 183, 27.0), 'k3 <= m/2': (502, 3.98, 288, 288, 32.1)}
 for f, Df in C.items():

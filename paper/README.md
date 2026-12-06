@@ -3,13 +3,15 @@
 | File | Content |
 |---|---|
 | `main.tex` | LaTeX source in the IEEE Access template (a copy of the Overleaf master). |
-| `refs.bib` | Bibliography (BibTeX, style `IEEEtran`). |
-| `main.pdf` | Compiled paper (v26, 20 pages). |
+| `supplement.tex`, `supplement.pdf` | Supplementary Material: proofs of Theorem 13, Corollary 16, Propositions 17 and 20 and Lemma 19; Tables S1 and S2; Figures S1 and S2. It cites theorem and equation numbers of `main.pdf` literally, so update it if the numbering of the main text moves. |
+| `refs.bib` | Bibliography (BibTeX), shared by `main.tex` and `supplement.tex`. |
+| `IEEEtran.bst` | BibTeX style used by both documents. |
+| `main.pdf` | Compiled paper (20 pages). |
 | `ieeeaccess.cls`, `IEEEtran.cls`, `logo.png`, `notaglinelogo.png`, `bullet.png` | IEEE Access template files (do not edit). |
-| `fig_strips.pdf` | Figure 1 (strip decomposition for $f_{6,3}$); made by `make_fig_strips.py`. |
-| `fig_comb.pdf`, `fig_comb.tex` | Figure 2 (comb sums) and its TikZ source (`pdflatex fig_comb`). |
-| `fig_gain.pdf` | Figure 2: greedy count minus closed form; made by `generator/make_figures.py` from `data/paar150.txt`. |
-| `fig_census.pdf` | Figure 3: cost per bit by degree, with both constructions; made by `generator/make_figures.py` from `data/census_alg2.json`. |
+| `fig_strips.pdf` | Figure S1 of the Supplementary Material (strip decomposition for $f_{6,3}$); made by `make_fig_strips.py`. |
+| `fig_comb.pdf`, `fig_comb.tex` | Figure S2 of the Supplementary Material (comb sums) and its TikZ source (`pdflatex fig_comb`). |
+| `fig_gain.pdf` | Figure 1: greedy count minus closed form; made by `generator/make_figures.py` from `data/paar150.txt`. |
+| `fig_census.pdf` | Figure 2: cost per bit by degree, with both constructions; made by `generator/make_figures.py` from `data/census_alg2.json`. |
 | `*.jpg` | Author photographs for the biographies. |
 
 **Compile** (any TeX Live or MacTeX):
@@ -17,6 +19,7 @@
 ```bash
 cd paper
 pdflatex main && bibtex main && pdflatex main && pdflatex main
+pdflatex supplement && bibtex supplement && pdflatex supplement && pdflatex supplement
 ```
 
 or `make paper` from the repository root.

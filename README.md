@@ -85,7 +85,7 @@ by 9.7% on average. The chain construction improves the best member in 379 degre
 **Depth.** The first family has reduction depth 3. In the second family the smallest
 depth is 4 in 292 of the 405 common degrees (3 in two, 5 or more in 111). With depth at
 most 4, the second family still has fewer gates in 292 degrees, by 8.9% on average
-(Section IX-F, Table 11).
+(Section IX-F, Table 9).
 
 ---
 
@@ -124,13 +124,13 @@ Both run automatically on GitHub after every push (tab **Actions**).
 | Proposition 2, Lemma 5, Theorems 7 and 8, Proposition 9, Corollaries 10 and 16, Example 11 | `python3 checks/verify_statements.py` | 10 s |
 | Lemma 12, Theorem 13, Example 14, Proposition 15 (chain construction) | `python3 checks/verify_chain.py` | 3 s |
 | Tables 4, 8 and 9, Proposition 20, numbers of Section IX | `python3 checks/reproduce_tables.py` | 30 s |
-| Observation 18 and Figure 2 (comparison with Conta-XOR) | `python3 checks/analyze_paar150.py` | 1 s |
-| Table 6 (census up to degree 1100) and agreement of the two censuses | `python3 checks/compare_censuses.py` | 1 s |
-| Table 7 (type I, type II and general pentanomials) | `python3 checks/compare_other_families.py` | 1 s |
-| Table 10 (full multiplier and squaring) | `python3 checks/compare_multiplier.py` (recomputed by `python3 verification/multiplier.py`, 2 min) | 1 s |
-| Section IX-F and Table 11 (depth of the circuits of both families) | `python3 checks/compare_depth.py` (recomputed by `make depth`, 4 min) | 1 s |
+| Observation 18 and Figure 1 (comparison with Conta-XOR) | `python3 checks/analyze_paar150.py` | 1 s |
+| Table 5 (census up to degree 1100) and agreement of the two censuses | `python3 checks/compare_censuses.py` | 1 s |
+| Table 6 (type I, type II and general pentanomials) | `python3 checks/compare_other_families.py` | 1 s |
+| Table 8 (full multiplier and squaring) | `python3 checks/compare_multiplier.py` (recomputed by `python3 verification/multiplier.py`, 2 min) | 1 s |
+| Section IX-F and Table 9 (depth of the circuits of both families) | `python3 checks/compare_depth.py` (recomputed by `make depth`, 4 min) | 1 s |
 | Lemma 19, equation (9), special members versus trinomials, word-level steps (added after the review) | `python3 checks/review_checks.py` | 45 s |
-| Table 2 and Table 5 (SAT) | `cd verification && python3 exact_small.py && python3 exact_base.py && python3 compose_sat.py && python3 heuristic_small.py` | 2 min |
+| Table 2 and Table 4 (SAT) | `cd verification && python3 exact_small.py && python3 exact_base.py && python3 compose_sat.py && python3 heuristic_small.py` | 2 min |
 | Proposition 17 (low-depth variant) | `python3 generator/lowdepth.py --all 260` | 45 s |
 | One particular polynomial, e.g. `b = 71, c = 46` | `python3 generator/fam2.py 71 46` (Algorithm 1), `python3 algorithm2/alg2prog.py 71 46` (Algorithm 2) | instant |
 | The Conta-XOR count of any pentanomial | `python3 generator/contaxor.py 163 117 71 46` | instant |
@@ -162,12 +162,12 @@ Each folder has its own `README.md` explaining every file in it.
 `verification/` re-implements every computation in C and Python and runs it over the
 full range of the paper. `independent/` was written from the text of the paper alone,
 without looking at `generator/`. For example, the two irreducibility censuses behind
-Table 6 agree polynomial by polynomial (`checks/compare_censuses.py`).
+Table 5 agree polynomial by polynomial (`checks/compare_censuses.py`).
 
 **What the code proves and what it does not.** The scripts check the *statements* of
 the theorems symbolically, so for all inputs, on every member up to `m = 1100`, and
 recompute every published number. The SAT models prove optimality only for the small
-instances of Tables 2 and 5. The *proofs* are in the paper and must be checked by
+instances of Tables 2 and 4. The *proofs* are in the paper and must be checked by
 reading. Apart from those small instances there are no lower bounds: neither
 `3m − c − 3` nor `3m − 3 − N(b,c)` is claimed to be optimal in general.
 

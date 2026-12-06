@@ -20,8 +20,8 @@
 > | Corollary 10 (word-level reduction) | Corollary 16 |
 > | Proposition 11 (low-depth variant) | Proposition 17 |
 > | Observation 12, Section 7 (comparison with Conta-XOR) | Observation 18, Section VIII |
-> | Table 2 (members at the NIST degrees) | Table 4 |
-> | Table 3, Section 8 (irreducibility census) | Table 6, Section IX |
+> | Table 2 (members at the NIST degrees) | Table 3 |
+> | Table 3, Section 8 (irreducibility census) | Table 5, Section IX |
 >
 > Three figures quoted below were superseded, because the current paper adds the chain
 > construction (Algorithm 2, Theorem 13) and the optimal strip programs for special
@@ -35,7 +35,7 @@
 >   remaining degrees, `m = 5` and `m = 155`, are now decided by special members
 >   (`f_{3,1}` with 10 gates, and `f_{93,31} = f_{3,1}(x^31)` with 370 gates);
 > * the mean cost per bit of the best generic member is now 2.70. The value 2.77
->   reproduced here is the one the paper gives for Theorem 8 alone (Table 6).
+>   reproduced here is the one the paper gives for Theorem 8 alone (Table 5).
 >
 > Everything else on this page (Algorithm 1, its gate count and depth, the Conta-XOR
 > comparison for `m ≤ 150`, the census counts) is unchanged in the current paper.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evidence for the SAT results of Tables 2 and 5.
+"""Evidence for the SAT results of Tables 2 and 4.
 
 For every instance:
   * checks that every row of R' is nonzero (hypothesis of Lemma 19, so that
@@ -43,7 +43,7 @@ for (m, b, c, K, opt) in [(4,2,1,6,1),(5,3,1,10,1),(6,4,1,14,1),(7,5,1,16,1),(7,
                           (8,6,1,19,1),(9,5,2,21,1),(9,7,1,22,0),(10,8,1,24,0),
                           (11,7,2,27,0),(11,9,1,27,0)]:
     rows, n = reduced_targets(m, b, c)
-    inst.append((f"f_{b}_{c}", "Table 5" + (" and Table 2 (R2)" if m <= 7 else ""),
+    inst.append((f"f_{b}_{c}", "Table 4" + (" and Table 2 (R2)" if m <= 7 else ""),
                  rows, n, m, 2 * m - 1, [b + c, b, c, 0], K, bool(opt)))
 for (bp, cp, R1) in [(2,1,7),(3,1,12),(4,1,15),(5,1,18),(3,2,18)]:
     k = bp + 2 * cp

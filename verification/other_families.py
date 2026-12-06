@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Section IX-C and Table 7: comparison with other pentanomial families over the 502 degrees
+"""Section IX-C and Table 6: comparison with other pentanomial families over the 502 degrees
 5 <= m <= 1100 without irreducible trinomials.
 
 Inputs (written by run_all.sh with ./census): sec.txt, fst.txt, tri.txt, and

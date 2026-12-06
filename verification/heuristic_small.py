@@ -1,4 +1,4 @@
-"""'heuristic' column of Table 5: best of the greedy algorithm (lexicographic ties and
+"""'heuristic' column of Table 4: best of the greedy algorithm (lexicographic ties and
 500 randomized runs, ./greedy) and of 10 runs of the Boyar-Peralta heuristic."""
 import subprocess, re
 exec(open('boyar_peralta.py').read().split('for name,m,ex in')[0])

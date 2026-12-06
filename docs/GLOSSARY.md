@@ -46,7 +46,7 @@ pentanomial. Generic members with `b ≥ 4c + 1` are also improved, by the chain
 `σ(t) = ⌊(t+1)/c⌋ mod 3` and `N(b,c) = #{1 ≤ u ≤ b+c−1 : ⌊u/c⌋ ≡ 2 (mod 3)}` (Section VI).
 
 **SAT / MaxSAT.** Exact searches for the shortest XOR program (`verification/slp_sat.py`,
-Tables 2 and 5) and the MaxSAT model of one chain (`algorithm2/chain2.py`).
+Tables 2 and 4) and the MaxSAT model of one chain (`algorithm2/chain2.py`).
 
 **`h_s`.** High coefficients of the product: `h_s = d_(m+s)`, `0 ≤ s ≤ n = m − 2`.
 

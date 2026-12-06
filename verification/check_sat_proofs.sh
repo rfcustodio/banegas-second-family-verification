@@ -1,5 +1,5 @@
 #!/bin/sh
-# Checks the DRAT certificates of the SAT optimality claims (Tables 2 and 5).
+# Checks the DRAT certificates of the SAT optimality claims (Tables 2 and 4).
 # Usage: verification/check_sat_proofs.sh PROOF_DIR [DRAT_TRIM]
 #   PROOF_DIR: directory with the *.drat.xz files of the release asset
 #              sat-proofs-v22.tar (https://github.com/rfcustodio/banegas-second-family-verification/releases)

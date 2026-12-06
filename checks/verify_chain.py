@@ -77,7 +77,7 @@ prog, *_ = program(8, 1)
 report('Example 14: 12 gates before the outputs', sum(1 for g in prog if g[0][0] in 'EP') == 12)
 for (b, c), want in (((201, 16), 632), ((527, 22), 1534)):
     correct, gates, formula, depth = check(b, c)
-    report(f'Table 4, last column: b={b}, c={c}: {gates} gates (paper: {want})', correct and gates == want)
+    report(f'Table 3, last column: b={b}, c={c}: {gates} gates (paper: {want})', correct and gates == want)
 correct, gates, formula, depth = check(527, 22)
 report('Section VI: m = 571, c = 22 has depth 20', depth == 20)
 print('\nALL OK' if ok_all else '\nSOME CHECKS FAILED')
