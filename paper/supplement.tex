@@ -127,7 +127,7 @@ $U_k=C_{k-c}=h_{k-c}$ as in Algorithm 1. The last loop is (8).
 
 \emph{XOR count.} The values $P_k$ with $2c-1\le k\le n-c$ cost one gate each,
 in the first or in the second loop, which gives $n-3c+2=b-c$ gates. The values
-$E_t$ with $0\le t\le n-c$ and $\sigma(t)\ne2$ cost one gate each; with $u=t+1$,
+$E_t$ with $0\le t\le n-c$ and $\sigma(t)\ne2$ cost one gate each; with $z=t+1$,
 the excluded indices are exactly those counted by $N(b,c)$, so this gives
 $b+c-1-N(b,c)$ gates. The values $U_k$ cost $2(c-1)$ gates, and the outputs
 cost $m+2c$, as in Theorem 8. The total is
@@ -135,9 +135,9 @@ cost $m+2c$, as in Theorem 8. The total is
   (b-c)+(b+c-1-N)+2c-2+m+2c=3m-3-N(b,c).
 \]
 
-\emph{The count $N(b,c)$.} The integers $u$ with $\lfloor u/c\rfloor\equiv2
+\emph{The count $N(b,c)$.} The integers $z$ with $\lfloor z/c\rfloor\equiv2
 \pmod3$ form the blocks $[2c,3c-1]$, $[5c,6c-1]$, and so on, of $c$ integers
-each. Writing $b+c=3c\eta+\xi$ with $0\le\xi<3c$, the range $1\le u\le b+c-1$
+each. Writing $b+c=3c\eta+\xi$ with $0\le\xi<3c$, the range $1\le z\le b+c-1$
 contains $\eta$ complete blocks and $\max(0,\xi-2c)$ elements of the next one.
 If $b<2c$, then $b+c-1<3c-1$ and $N=b-c<c$. If $2c\le b\le4c$, the first
 block is complete and the second is not reached, so $N=c$. If $b\ge4c+1$, then
@@ -149,7 +149,7 @@ $b-c=m-3c$ gives $3m-3-N\le\tfrac83m+c-3$.
 
 \noindent\textbf{Corollary 16.}
 \begin{proof}
-The coefficient of $x^t$ in $\sum_{\ell\ge0}(H\gg3c\ell)$ is the comb sum $C_t$. The
+The coefficient of $x^t$ in $\sum_{\zeta\ge0}(H\gg3c\ell)$ is the comb sum $C_t$. The
 expression for $Q$ follows from (6), while $U=(1+x^c)Q$ and the
 expression for the remainder follow from (8).
 
@@ -178,16 +178,16 @@ established in Proposition 9. Thus, the overall depth is at most $\nu+4$.
 \section{Proof of Lemma 19 (elimination of the low inputs)}
 
 \begin{proof}
-By (8), $\ell_i=U_i+U_{i-b}$, with $U_{i-b}=0$ for $i<b$. By
+By (8), $\pi_i=U_i+U_{i-b}$, with $U_{i-b}=0$ for $i<b$. By
 (7), $U_k$ contains $h_k$ for $0\le k<c$ and $h_{k-c}$ for
-$k\ge c$, and all its other terms have larger indices. Let $\lambda(k)$ be this
+$k\ge c$, and all its other terms have larger indices. Let $\mu(k)$ be this
 smallest index; it is at most $m-1-c\le n$, so the term is present. For $i<b$,
-$\ell_i=U_i\ne0$. For $i\ge b$, $\lambda(i-b)\le i-b<i-c=\lambda(i)$, so
-$h_{\lambda(i-b)}$ occurs in $U_{i-b}$ but not in $U_i$, and $\ell_i\ne0$.
+$\pi_i=U_i\ne0$. For $i\ge b$, $\mu(i-b)\le i-b<i-c=\mu(i)$, so
+$h_{\mu(i-b)}$ occurs in $U_{i-b}$ but not in $U_i$, and $\pi_i\ne0$.
 
-A circuit for $M'$ followed by one gate $r_i=d_i\xor\ell_i$ per output gives
+A circuit for $M'$ followed by one gate $r_i=d_i\xor\pi_i$ per output gives
 $\Red(f)\le m+\Red(M')$. Conversely, take any circuit for the reduction map.
-Each $d_i$ occurs only in $r_i$, and $r_i\ne d_i$ because $\ell_i\ne0$, so some
+Each $d_i$ occurs only in $r_i$, and $r_i\ne d_i$ because $\pi_i\ne0$, so some
 gate receives $d_i$ directly. Setting $d_i=0$ turns that gate into a copy of its
 other operand (or into the constant $0$), so it can be removed without changing
 the outputs for $d_i=0$. Doing this for $i=0,\dots,m-1$ removes at least $m$
@@ -200,13 +200,13 @@ gates and leaves a circuit for $M'$. Hence $\Red(f)\ge m+\Red(M')$.
 If $G=AB$ is a nontrivial factorization, then $f=A(x^\gamma)B(x^\gamma)$ is
 reducible. For irreducible $G$, the first statement is Theorem~3.35 of
 \cite{LidlNiederreiter1997} over $\F_2$. That theorem has a third condition,
-namely that $4\mid\gamma$ implies $4\mid 2^\kappa-1$; since $e$ is odd, the first
+namely that $4\mid\gamma$ implies $4\mid 2^\kappa-1$; since $o$ is odd, the first
 condition already forces $\gamma$ to be odd, so the third one always holds.
 
 For the special members, $f_{5,1}=(x^3+x+1)(x^4+x^3+1)$ and
 $f_{3,2}=(x^3+x+1)(x^4+x+1)$ are reducible, so all their stretched copies are
 reducible. The polynomial $f_{2,1}=x^4+x^3+x^2+x+1$ is irreducible of order
-$e=5$, and $(2^4-1)/5=3$. The polynomials $f_{3,1}$ and $f_{4,1}$ are
+$o=5$, and $(2^4-1)/5=3$. The polynomials $f_{3,1}$ and $f_{4,1}$ are
 irreducible of orders $31=2^5-1$ and $63=2^6-1$, that is, primitive, so the
 gcd condition is automatic. The three cases follow.
 \end{proof}
