@@ -1324,8 +1324,8 @@ pursue a word-level form of it.
 
 We represent a polynomial by a bit vector whose bit $i$ is the coefficient of
 $x^i$. The notation $A\gg p$ denotes a right shift by $p$ positions,
-corresponding to $\lfloor A/x^k\rfloor$, while $A\ll k$ denotes multiplication
-by $x^k$.
+corresponding to $\lfloor A/x^p\rfloor$, while $A\ll p$ denotes multiplication
+by $x^p$.
 
 \begin{corollary}[Word-level reduction]
 \label[corollary]{cor:word}
@@ -1420,10 +1420,10 @@ The proof is given in Section~S2 of the Supplementary Material.
 The two implementations provide different trade-offs between gate count and
 circuit depth. In \cref{alg:main}, each comb sum is computed sequentially from
 the preceding one. A sum containing $\omega$ terms therefore requires a chain of
-$d-1$ dependent XOR gates.
+$\omega-1$ dependent XOR gates.
 
 The doubling procedure combines partial sums in parallel, reducing the depth to
-$\lceil\log_2d\rceil$, although additional gates may be required. When
+$\lceil\log_2\omega\rceil$, although additional gates may be required. When
 $b\le4c+1$, each comb sum contains at most two terms, and the two constructions
 coincide. The low-depth variant is therefore most relevant when $c$ is small
 relative to $m$.
@@ -2039,9 +2039,9 @@ $m$ & polynomial & reduction & schoolb. & Karatsuba & square\\
 
 The comparisons above count XOR gates. In depth, the first family has the
 advantage. We built the reduction circuits of the $755$ irreducible members of
-the first family with $m\le1{,}100$, with the gate counts of \cite{BCP2019}\footnote{The pseudocode of Algorithms 2 and 3 of \cite{BCP2019} contains index errors, which are corrected in the circuits used here. In Algorithm 2, $T_1$ must be defined with $d_{i+2b+c}$ instead of $d_{i+2b+1}$, and the last line must read $D_{red}[2b+c-1]\leftarrow d_{2b+c-1}\oplus d_{3b+c-1}\oplus d_{3b+2c-1}$. In Algorithm 3, $T_1$ must be defined for $0\le i\le c-1$, and $D_{red}[c-1]$ must also contain $d_{8c-1}$. With these corrections both algorithms compute the reduction with the stated numbers of XORs, $3m-2$ and $12c-1$.}
+the first family with $m\le1{,}100$, with the gate counts of \cite{BCP2019}
 ($3m-2$, and $\tfrac{12}{5}m-1$ for the two members with $b=2c$, of degrees $5$
-and $155$), and checked them symbolically: all of them have depth $3$. For the
+and $155$),\footnote{The pseudocode of Algorithms 2 and 3 of \cite{BCP2019} contains index errors, which are corrected in the circuits used here. In Algorithm 2, $T_1$ must be defined with $d_{i+2b+c}$ instead of $d_{i+2b+1}$, and the last line must read $D_{red}[2b+c-1]\leftarrow d_{2b+c-1}\oplus d_{3b+c-1}\oplus d_{3b+2c-1}$. In Algorithm 3, $T_1$ must be defined for $0\le i\le c-1$, and $D_{red}[c-1]$ must also contain $d_{8c-1}$. With these corrections both algorithms compute the reduction with the stated numbers of XORs, $3m-2$ and $12c-1$.} and checked them symbolically: all of them have depth $3$. For the
 second family, the bound of \cref{prop:depth} equals $4$ only when $3c>m-2$,
 and it grows as $c$ decreases, while the members with the fewest gates often
 have small $c$ (\cref{thm:chain}).
