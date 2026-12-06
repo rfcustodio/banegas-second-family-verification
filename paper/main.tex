@@ -91,7 +91,7 @@ analyzed, but the second,
 division, in terms of comb sums of stride \(3c\), and turn it into a reduction circuit with
 at most \(3m-c-3\) XOR gates and depth at most \(\lfloor (m-2)/(3c)\rfloor+4\). A second
 construction splits the computation of the intermediate sums into \(c\) independent chains and uses \(3m-3-N(b,c)\)
-XOR gates, where \(N(b,c)\) is the number of integers \(u\) with \(1\le u\le b+c-1\) and \(\lfloor u/c\rfloor\equiv 2 \pmod 3\) (Theorem~\ref{thm:chain}); it is shorter whenever \(b\ge4c+1\). Both
+XOR gates, where \(N(b,c)\) is the number of integers \(z\) with \(1\le z\le b+c-1\) and \(\lfloor z/c\rfloor\equiv 2 \pmod 3\) (Theorem~\ref{thm:chain}); it is shorter whenever \(b\ge4c+1\). Both
 approach \(8m/3\) gates, at opposite ends of the range of \(c\). Members built from five
 small base pentanomials split into independent strips, and strip programs that a Boolean satisfiability (SAT) solver proves optimal give shorter circuits. We verified both constructions symbolically
 for all 201{,}117 members with \(m\le1100\). A census in this range
@@ -212,7 +212,7 @@ XOR gates (\cref{thm:main,prop:depth,cor:mult}).
 
 \item We show that this construction is not optimal and give a second one, based
 on identities between sums of comb sums, which splits the computation of the intermediate sums into $c$
-independent chains. It uses exactly $3m-3-N(b,c)$ XOR gates, where $N(b,c)$ counts the integers $u$ with $1\le u\le b+c-1$ and $\lfloor u/c\rfloor\equiv2\pmod 3$ (\cref{thm:chain}); it improves on
+independent chains. It uses exactly $3m-3-N(b,c)$ XOR gates, where $N(b,c)$ counts the integers $z$ with $1\le z\le b+c-1$ and $\lfloor z/c\rfloor\equiv2\pmod 3$ (\cref{thm:chain}); it improves on
 $3m-c-3$ whenever $b\ge4c+1$, and approaches $\tfrac83m$ when $c$ is small. For
 several small members it matches the exact minima, or the best programs, found
 with a Boolean satisfiability (SAT) solver (\cref{thm:chain,tab:exact}).
@@ -227,7 +227,7 @@ reported by Banegas and improves them by exactly $2c-b$ XOR gates when $b<2c$
 (\cref{sec:greedy}).
 
 \item We perform an irreducibility census for degrees
-up to $1100$, evaluate both constructions on it, characterize the irreducible
+up to $1{,}100$, evaluate both constructions on it, characterize the irreducible
 special members, and compare the resulting polynomials with those of the first
 family, with type I and type II pentanomials, with irreducible trinomials and
 with the NIST pentanomials. Against the first family, whose reduction has
@@ -272,7 +272,7 @@ row of $M_f$.
 
 The implementation cost of this linear map depends on how the XOR operations are
 organized. A \emph{linear straight-line program} consists of instructions
-$t\gets u\xor v$, where the operands are either input variables or previously
+$t\gets \alpha\xor\beta$, where the operands are either input variables or previously
 computed values. Its length is the number of XOR gates, while its \emph{depth}
 is the maximum number of dependent gates along any computation path. Computing
 each output independently requires $\dX(f)=\sum_i(w_i-1)$ XOR gates, where $w_i$
@@ -280,10 +280,10 @@ denotes the weight of row $i$ of $M_f$. We refer to this quantity as the
 \emph{direct count}.
 
 A smaller circuit may be obtained by sharing intermediate sums among different
-outputs. For example, consider $y_0=x_1+x_2+x_3$, $y_1=x_1+x_2+x_4$, and
-$y_2=x_2+x_3+x_4$. Computing the three sums independently requires six XOR
-gates. By first computing $t=x_1\xor x_2$, the first two outputs become
-$y_0=t\xor x_3$ and $y_1=t\xor x_4$. Together with the two gates required for
+outputs. For example, consider $y_0=a_1+a_2+a_3$, $y_1=a_1+a_2+a_4$, and
+$y_2=a_2+a_3+a_4$. Computing the three sums independently requires six XOR
+gates. By first computing $t=a_1\xor a_2$, the first two outputs become
+$y_0=t\xor a_3$ and $y_1=t\xor a_4$. Together with the two gates required for
 $y_2$, this gives a total of five gates.
 
 We denote by $\Red(f)$ the minimum number of XOR gates required by a linear
@@ -332,7 +332,7 @@ costs are known in closed form. \Cref{tab:known} summarizes the results relevant
 to our comparison, including trinomials, equally spaced pentanomials, type I
 pentanomials \cite{RodriguezKoc2003,ReyhaniHasan2004,Imana2018}, general
 pentanomials with small middle exponents, and Banegas' first family. Type II
-pentanomials $x^m+x^{k+2}+x^{k+1}+x^k+1$ \cite{RodriguezKoc2003} are compared in
+pentanomials $x^m+x^{\eta+2}+x^{\eta+1}+x^\eta+1$ \cite{RodriguezKoc2003} are compared in
 \cref{sec:otherfamilies}.
 
 \begin{table*}[t]
@@ -353,12 +353,12 @@ equally spaced
   & $m=4c$
   & $\tfrac74m-1$
   & \cite{HasanWangBhargava1992,Banegas2015}\\
-type I pentanomial $x^m+x^{k+1}+x^k+x+1$
-  & $2\le k\le m/2-1$
+type I pentanomial $x^m+x^{\eta+1}+x^\eta+x+1$
+  & $2\le\eta\le m/2-1$
   & $3m-2$
   & \cite{ReyhaniHasan2004,BCP2019}\\
-pentanomial $x^m+x^{k_3}+x^{k_2}+x^{k_1}+1$
-  & $k_3\le m/2$
+pentanomial $x^m+x^{\eta_3}+x^{\eta_2}+x^{\eta_1}+1$
+  & $\eta_3\le m/2$
   & $4m-4$
   & \cite{ReyhaniHasan2004}\\
 Banegas' first family
@@ -724,7 +724,7 @@ separately.
 \label{def:comb}
 For $t\ge0$, define
 \[
-  C_t=\sum_{\ell\ge0,\ t+3c\ell\le n}h_{t+3c\ell}.
+  C_t=\sum_{\zeta\ge0,\ t+3c\zeta\le n}h_{t+3c\zeta}.
 \]
 Thus, $C_t$ is the sum of the high coefficients with indices congruent to $t$
 modulo $3c$ and not smaller than $t$ (see Figure~S2 of the Supplementary Material). In particular,
@@ -787,8 +787,8 @@ of the reciprocal polynomial
 \[
   f^*(y)=y^mf(y^{-1})=1+y^c+y^{2c}+y^{b+c}+y^m.
 \]
-Write $P^*(y)=y^kP(y^{-1})$ for a polynomial $P(x)$ of degree at most $k$, with
-$k=n$ for $H$ and $Q$, so that $H^*(y)$ and $Q^*(y)$ are polynomials in $y$. Reversing
+Write $T^*(y)=y^pT(y^{-1})$ for a polynomial $T(x)$ of degree at most $p$, with
+$p=n$ for $H$ and $Q$, so that $H^*(y)$ and $Q^*(y)$ are polynomials in $y$. Reversing
 $D=Qf+R$ shows that $Q^*(y)\equiv H^*(y)\,(f^*(y))^{-1}\pmod{y^{m-1}}$, where the modulus
 $y^{m-1}=y^{n+1}$ covers all coefficients of $Q^*$ and $H^*$, since both have degree at most $n$. Hence
 \begin{equation}\label{eq:recip}
@@ -964,7 +964,7 @@ Adding these contributions gives
 \end{align*}
 This establishes the stated upper bound. The count assumes that all operands are
 distinct. If some of them coincide or cancel, the program becomes shorter, never
-longer. In our verification up to $m=1100$, this happens only for the equally
+longer. In our verification up to $m=1{,}100$, this happens only for the equally
 spaced members $b=2c$.
 \end{proof}
 
@@ -1157,10 +1157,10 @@ $\sum r_ix^i=D\bmod f_{b,c}$}
 
 \begin{theorem}[Chain construction]\label{thm:chain}
 For all $b>c\ge1$, \cref{alg:chain} computes $D\bmod f_{b,c}$ using exactly
-$3m-3-N(b,c)$ XOR gates, where $u$ ranges over the positive integers and
+$3m-3-N(b,c)$ XOR gates, where $z$ ranges over the positive integers and
 \begin{align*}
-  N(b,c)&=\#\bigl\{u\le b+c-1:\
-          \lfloor u/c\rfloor\equiv2\!\!\pmod 3\bigr\}\\
+  N(b,c)&=\#\bigl\{z\le b+c-1:\
+          \lfloor z/c\rfloor\equiv2\!\!\pmod 3\bigr\}\\
         &=c\left\lfloor\frac{b+c}{3c}\right\rfloor\\
         &\qquad+\max\bigl(0,\,((b+c)\bmod 3c)-2c\bigr).
 \end{align*}
@@ -1232,7 +1232,7 @@ $k\le c-2$ has depth at most $\Delta+1$, and every $U_k$ with $c\le k\le 2c-2$
 has depth at most $\Delta+2$. The outputs add two more levels.
 \end{proof}
 
-In our verification up to $m=1100$, the depth never exceeded
+In our verification up to $m=1{,}100$, the depth never exceeded
 $2\lfloor(n-c)/(3c)\rfloor+5$. For the NIST-degree member
 $x^{571}+x^{549}+x^{527}+x^{22}+1$, \cref{alg:chain} uses $1534$ gates and has
 depth $20$, against $1688$ gates and depth $11$ for \cref{alg:main}. The two
@@ -1262,7 +1262,7 @@ construction of \cref{sec:chains} has a longer critical path, and we do not
 pursue a word-level form of it.
 
 We represent a polynomial by a bit vector whose bit $i$ is the coefficient of
-$x^i$. The notation $A\gg k$ denotes a right shift by $k$ positions,
+$x^i$. The notation $A\gg p$ denotes a right shift by $p$ positions,
 corresponding to $\lfloor A/x^k\rfloor$, while $A\ll k$ denotes multiplication
 by $x^k$.
 
@@ -1270,7 +1270,7 @@ by $x^k$.
 \label[corollary]{cor:word}
 With $L$ and $H$ as defined in \eqref{eq:split}, let
 \begin{align*}
-  C &= \textstyle\sum_{\ell\ge0}(H\gg 3c\ell),\\
+  C &= \textstyle\sum_{\zeta\ge0}(H\gg 3c\zeta),\\
   Q &= C\xor(C\gg c)\xor(H\gg(b+c)),\\
   U &= Q\xor(Q\ll c).
 \end{align*}
@@ -1325,8 +1325,8 @@ implementation of the first kind.
 
 Zhou and Zhang \cite{ZhouZhang2026} recently gave a general reduction for every
 monic binary modulus, in which the feedback recurrence is inverted by a product
-of Frobenius powers, with exactly $\lceil\log_2(m/\Delta_{\min})\rceil$
-sequential feedback stages, where $\Delta_{\min}$ is the distance from $m$ to the
+of Frobenius powers, with exactly $\lceil\log_2(m/\theta_{\min})\rceil$
+sequential feedback stages, where $\theta_{\min}$ is the distance from $m$ to the
 highest nonleading exponent. For $f_{b,c}$ this distance is $m-(b+c)=c$. The
 doubling steps of \cref{cor:word} number $\nu=\lceil\log_2((n+1)/(3c))\rceil$,
 one or two fewer for every member with $m\le1100$, because the comb sums obey
@@ -1358,7 +1358,7 @@ The proof is given in Section~S3 of the Supplementary Material.
 
 The two implementations provide different trade-offs between gate count and
 circuit depth. In \cref{alg:main}, each comb sum is computed sequentially from
-the preceding one. A sum containing $d$ terms therefore requires a chain of
+the preceding one. A sum containing $\omega$ terms therefore requires a chain of
 $d-1$ dependent XOR gates.
 
 The doubling procedure combines partial sums in parallel, reducing the depth to
@@ -1378,7 +1378,7 @@ where $b=527$, $c=22$, $n=569$ and the stride is $66$.
 
 The comb sums contain up to nine terms, giving $\nu=4$. The sequential
 construction of \cref{alg:main} has depth $11$ and uses $1688$ XOR gates. The
-doubling variant reduces the depth to $7$ but requires $2474$ gates.
+doubling variant reduces the depth to $7$ but requires $2{,}474$ gates.
 
 Thus, the reduction of four depth levels comes at the cost of $786$ additional
 XOR gates, an increase of approximately $47\%$. The choice between the two
@@ -1465,7 +1465,7 @@ values of $c$, such as $c=1$ and $c=2$, with increasing $m$.
 
 The same regularities hold beyond the range of \cref{obs:greedy}. We ran the
 greedy algorithm, with lexicographic tie-breaking, on all $11{,}175$ members with
-$151\le m\le300$ and on all members of degrees $500$, $800$ and $1100$. For every
+$151\le m\le300$ and on all members of degrees $500$, $800$ and $1{,}100$. For every
 generic member, the closed form was never more expensive; the greedy count was
 exactly $2m+3c-3$ when $b<2c$ and exactly $3m-c-3$ when $2c<b<6c$. For $b\ge6c$,
 the greedy algorithm needed more gates in $598$ of the $4{,}163$ members with
@@ -1481,7 +1481,7 @@ For the listed members with $b>2c$, the greedy counts coincide with $3m-c-3$.
 When $b<2c$, the closed-form construction requires fewer gates. The two listed
 members with $b\ge4c+1$ are improved by the chain construction: the degree-$233$
 member with $c=16$ needs $632$ gates instead of $680$, and the degree-$571$
-member with $c=22$ needs $1534$ instead of $1688$. Neither changes the best
+member with $c=22$ needs $1{,}534$ instead of $1{,}688$. Neither changes the best
 member of its degree.
 
 For example,
@@ -1523,12 +1523,12 @@ $m$ & $f$ & $b$ & $c$ & $\dX$ & $\CX$ & $3m-c-3$ & depth & $3m-3-N$\\
 \midrule
 163 & $x^{163}+x^{117}+x^{71}+x^{46}+1$ & 71 & 46 & 649 & 461 & \textbf{440} & 4 & 461\\
 233 & $x^{233}+x^{158}+x^{83}+x^{75}+1$ & 83 & 75 & 866 & 688 & \textbf{621} & 4 & 688\\
-233 & $x^{233}+x^{217}+x^{201}+x^{16}+1$ & 201 & 16 & 1687 & 680 & 680 & 7 & \textbf{632}\\
-409 & $x^{409}+x^{294}+x^{179}+x^{115}+1$ & 179 & 115 & 1642 & 1160 & \textbf{1109} & 4 & 1160\\
-409 & $x^{409}+x^{337}+x^{265}+x^{72}+1$ & 265 & 72 & 1823 & 1152 & 1152 & 4 & 1152\\
-571 & $x^{571}+x^{389}+x^{207}+x^{182}+1$ & 207 & 182 & 2145 & 1685 (thesis) & \textbf{1528} & 4 & 1685\\
-571 & $x^{571}+x^{465}+x^{359}+x^{106}+1$ & 359 & 106 & 2531 & 1604 (thesis) & 1604 & 4 & 1604\\
-571 & $x^{571}+x^{549}+x^{527}+x^{22}+1$ & 527 & 22 & 6297 & 1688 (thesis) & 1688 & 11 & \textbf{1534}\\
+233 & $x^{233}+x^{217}+x^{201}+x^{16}+1$ & 201 & 16 & 1{,}687 & 680 & 680 & 7 & \textbf{632}\\
+409 & $x^{409}+x^{294}+x^{179}+x^{115}+1$ & 179 & 115 & 1{,}642 & 1{,}160 & \textbf{1109} & 4 & 1{,}160\\
+409 & $x^{409}+x^{337}+x^{265}+x^{72}+1$ & 265 & 72 & 1{,}823 & 1{,}152 & 1{,}152 & 4 & 1{,}152\\
+571 & $x^{571}+x^{389}+x^{207}+x^{182}+1$ & 207 & 182 & 2{,}145 & 1{,}685 (thesis) & \textbf{1528} & 4 & 1{,}685\\
+571 & $x^{571}+x^{465}+x^{359}+x^{106}+1$ & 359 & 106 & 2{,}531 & 1{,}604 (thesis) & 1{,}604 & 4 & 1{,}604\\
+571 & $x^{571}+x^{549}+x^{527}+x^{22}+1$ & 527 & 22 & 6{,}297 & 1{,}688 (thesis) & 1{,}688 & 11 & \textbf{1534}\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1557,8 +1557,8 @@ feasible by the following reduction to the high inputs.
 
 \begin{lemma}[Elimination of the low inputs]\label{lem:lowinputs}
 Let $f=f_{b,c}$ and let $M'$ be the reduction matrix of $f$ restricted to the
-high inputs $h_0,\dots,h_n$, so that $r_i=d_i+\ell_i(h)$ with $\ell_i$ the
-$i$th row of $M'$. Then every $\ell_i$ is nonzero, and in the model of
+high inputs $h_0,\dots,h_n$, so that $r_i=d_i+\pi_i(h)$ with $\pi_i$ the
+$i$th row of $M'$. Then every $\pi_i$ is nonzero, and in the model of
 \cref{sec:background},
 \[
   \Red(f)=m+\Red(M').
@@ -1569,7 +1569,7 @@ $i$th row of $M'$. Then every $\ell_i$ is nonzero, and in the model of
 The proof is given in Section~S4 of the Supplementary Material.
 \end{proof}
 
-The hypothesis $\ell_i\ne0$ matters: for a modulus whose reduction matrix had a
+The hypothesis $\pi_i\ne0$ matters: for a modulus whose reduction matrix had a
 zero high row, the corresponding output would cost no gate.
 The programs were found with CaDiCaL~1.5.3 through PySAT. Each value stated as
 optimal in \cref{tab:base,tab:exact} is backed by the program itself, checked
@@ -1681,8 +1681,8 @@ $c$ is small. Across the evaluated degrees, the mean cost per bit of the best
 generic member is $2.70$, against $2.77$ with \cref{thm:main} alone. The chain
 construction lowers the cost of the best member of the second family in $379$
 of the $720$ degrees, $160$ of them without irreducible trinomials, by up to
-$11.1\%$. For example, at $m=975$ the member with $c=1$ needs $2598$ XOR gates
-instead of $2921$.
+$11.1\%$. For example, at $m=975$ the member with $c=1$ needs $2{,}598$ XOR gates
+instead of $2{,}921$.
 
 \begin{table*}[t]
 \centering\small
@@ -1763,10 +1763,10 @@ reduction costs are $40$, $126$ and $384$ XOR gates, respectively.
 
 Banegas' first family is not the only family of pentanomials proposed for
 degrees without irreducible trinomials. We repeated the census for type I
-pentanomials $x^m+x^{k+1}+x^k+x+1$ and type II pentanomials
-$x^m+x^{k+2}+x^{k+1}+x^k+1$, with $k\le m/2-1$ \cite{RodriguezKoc2003}, and for
-the class $x^m+x^{m-s}+x^{m-2s}+x^{m-3s}+1$ of \cite{ReyhaniHasan2004}. Each of
-these degrees also has an irreducible pentanomial with $k_3\le m/2$, whose
+pentanomials $x^m+x^{\eta+1}+x^\eta+x+1$ and type II pentanomials
+$x^m+x^{\eta+2}+x^{\eta+1}+x^\eta+1$, with $\eta\le m/2-1$ \cite{RodriguezKoc2003}, and for
+the class $x^m+x^{m-\varrho}+x^{m-2\varrho}+x^{m-3\varrho}+1$ of \cite{ReyhaniHasan2004}. Each of
+these degrees also has an irreducible pentanomial with $\eta_3\le m/2$, whose
 reduction costs at most $4m-4$ XOR gates (\cref{tab:known}). For type I members we use the
 bound $3m-2$ of \cref{tab:known}. For type II members we use the greedy count,
 the same measure as for the NIST pentanomials in \cref{tab:nist}, minimized over
@@ -1799,7 +1799,7 @@ second family (this paper) & \cref{thm:main,thm:chain}, \eqref{eq:specialbound} 
 Banegas' first family & $3m-2$, $\tfrac{12}5m-1$ \cite{BCP2019} & $229$ & $2.99$ & $176$ & $9.7\%$\\
 type I & $3m-2$ \cite{ReyhaniHasan2004} & $361$ & $2.99$ & $204$ & $9.5\%$\\
 type II & greedy count & $318$ & $3.73$ & $183$ & $27.0\%$\\
-pentanomial with $k_3\le m/2$ & $4m-4$ \cite{ReyhaniHasan2004} & $502$ & $3.98$ & $288$ & $32.1\%$\\
+pentanomial with $\eta_3\le m/2$ & $4m-4$ \cite{ReyhaniHasan2004} & $502$ & $3.98$ & $288$ & $32.1\%$\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -1813,8 +1813,8 @@ members.
 \begin{proposition}[Irreducible special members]\label{prop:specirr}
 Let $f=f_{b,c}=G(x^\gamma)$ as in \cref{def:special}, with $\kappa=\deg G$. Then $f$
 is irreducible over $\F_2$ if and only if $G$ is irreducible and, denoting by
-$e$ the order of $G$, every prime divisor of $\gamma$ divides $e$ and
-$\gcd\bigl(\gamma,(2^\kappa-1)/e\bigr)=1$. In particular, a special member is
+$o$ the order of $G$, every prime divisor of $\gamma$ divides $o$ and
+$\gcd\bigl(\gamma,(2^\kappa-1)/o\bigr)=1$. In particular, a special member is
 irreducible if and only if one of the following holds:
 \begin{enumerate}[label=(\roman*),itemsep=1pt]
   \item $G=f_{2,1}$ and $\gamma$ is a power of $5$;
@@ -1864,12 +1864,12 @@ For $m=163$, the reduction cost is $440$ XOR gates, compared with $571$ for the
 NIST pentanomial and $487$ for the first family. These differences correspond to
 reductions of $22.9\%$ and $9.7\%$, respectively.
 
-At $m=571$, the corresponding cost is $1528$ XOR gates, compared with $2003$ for
-the NIST pentanomial and $1711$ for the first family, representing reductions of
+At $m=571$, the corresponding cost is $1{,}528$ XOR gates, compared with $2{,}003$ for
+the NIST pentanomial and $1{,}711$ for the first family, representing reductions of
 $23.7\%$ and $10.7\%$.
 
 Type I members exist at degrees $163$ and $283$, with the same cost $3m-2$ as
-the first family, and the best type II members need $665$, $1021$ and $2149$ XOR
+the first family, and the best type II members need $665$, $1{,}021$ and $2{,}149$ XOR
 gates at degrees $163$, $283$ and $571$ (greedy count).
 No irreducible member of the second family was found at degree $283$. At degrees
 $233$ and $409$, irreducible trinomials provide lower reduction costs than the
@@ -1938,8 +1938,8 @@ $m$ & NIST & trinomial & first family & second family\\
 163 & 571 & none & 487 & \textbf{440}\\
 233 & 464 (trinomial) & \textbf{464} & 697 & 621\\
 283 & 862 & none & \textbf{847} & none\\
-409 & 816 (trinomial) & \textbf{816} & none & 1109\\
-571 & 2003 & none & 1711 & \textbf{1528}\\
+409 & 816 (trinomial) & \textbf{816} & none & 1{,}109\\
+571 & 2{,}003 & none & 1{,}711 & \textbf{1528}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1985,13 +1985,13 @@ second family, the bound of \cref{prop:depth} equals $4$ only when $3c>m-2$,
 and it grows as $c$ decreases, while the members with the fewest gates often
 have small $c$ (\cref{thm:chain}).
 
-To quantify this, we built, for each of the $1508$ irreducible members of the
+To quantify this, we built, for each of the $1{,}508$ irreducible members of the
 second family, the circuits of \cref{alg:main}, of \cref{alg:chain} and of the
 low-depth variant of \cref{prop:lowdepth}. For the $15$ special members of
 Table~S2 of the Supplementary Material we also built the strip programs of \cref{tab:base} and the
 strip programs found by the greedy search of \cref{sec:family}, which have
 depth at most $3$ but, for the base polynomial $f_{4,1}$, more gates. All
-$4554$ circuits were checked symbolically, and their depths were computed
+$4{,}554$ circuits were checked symbolically, and their depths were computed
 from the circuits, not from the bounds.
 
 In the $405$ degrees with irreducible members of both families, the smallest
@@ -2039,7 +2039,7 @@ first family needs $682$ gates at depth $3$. At the NIST degrees $163$ and
 $571$, the members with the fewest gates, $(71,46)$ and $(207{,}182)$, already
 have depth $4$. The low-depth variant is useful only when no member with large
 $c$ is irreducible: at $m=975$, where the only irreducible member has $c=1$,
-it reaches depth $11$ with $9183$ gates, against $2923$ gates at depth $3$ for
+it reaches depth $11$ with $9{,}183$ gates, against $2{,}923$ gates at depth $3$ for
 the first family. The choice between the two families is therefore, in most
 degrees, an exchange of one XOR level for about $9\%$ of the gates of the
 reduction, in a multiplier whose product alone has XOR depth
@@ -2074,7 +2074,7 @@ where a squaring uses $\lceil m/64\rceil$ carry-less multiplications
 \cref{tab:software} is the median over eight runs of the minimum over the
 trials of a run. Each run has $21$ trials, and each sample of a trial performs
 $200\,000$ operations. Within a trial, the order of the samples is shuffled and
-the stack is moved by a random offset in $[0,4096)$ bytes before each sample.
+the stack is moved by a random offset in $[0,4{,}096)$ bytes before each sample.
 The seed of a run changes only this order and these offsets; the operands are
 the same in all runs. Code-placement runs, which would vary the function
 layout, need a linker option that was not available, so they are not reported.
@@ -2119,15 +2119,15 @@ $m$ & polynomial & best XOR bound & $\nu$ & clang & gcc & clang & gcc\\
     & first $(111,61)$ & 847 & 0 & \textbf{11.2} & \textbf{12.6} & 26.2 & 27.0\\
     & NIST & 862 &  & 14.1 & 14.1 & \textbf{25.4} & \textbf{24.6}\\
 \midrule
-409 & second $(179{,}115)$ & 1109 & 1 & 14.8 & 17.0 & 31.0 & 32.5\\
-    & second $(265,72)$ & 1152 & 1 & 17.1 & 17.1 & 29.3 & 33.5\\
+409 & second $(179{,}115)$ & 1{,}109 & 1 & 14.8 & 17.0 & 31.0 & 32.5\\
+    & second $(265,72)$ & 1{,}152 & 1 & 17.1 & 17.1 & 29.3 & 33.5\\
     & trinomial & 816 &  & \textbf{11.7} & \textbf{13.4} & \textbf{19.6} & \textbf{21.6}\\
 \midrule
-571 & second $(207{,}182)$ & 1528 & 1 & 23.6 & 22.4 & 30.8 & \textbf{33.4}\\
-    & second $(359{,}106)$ & 1604 & 1 & 25.2 & 22.9 & 32.8 & 36.8\\
-    & second $(527,22)$ & 1534 & 4 & 33.8 & 63.8 & 42.0 & 81.8\\
-    & first $(218{,}135)$ & 1711 & 0 & \textbf{23.0} & \textbf{22.3} & \textbf{30.2} & 33.9\\
-    & NIST & 2003 &  & 34.0 & 26.0 & 36.5 & 39.0\\
+571 & second $(207{,}182)$ & 1{,}528 & 1 & 23.6 & 22.4 & 30.8 & \textbf{33.4}\\
+    & second $(359{,}106)$ & 1{,}604 & 1 & 25.2 & 22.9 & 32.8 & 36.8\\
+    & second $(527,22)$ & 1{,}534 & 4 & 33.8 & 63.8 & 42.0 & 81.8\\
+    & first $(218{,}135)$ & 1{,}711 & 0 & \textbf{23.0} & \textbf{22.3} & \textbf{30.2} & 33.9\\
+    & NIST & 2{,}003 &  & 34.0 & 26.0 & 36.5 & 39.0\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2268,7 +2268,7 @@ infrastructure (ICP-Brasil). His research interests include digital signatures, 
 key infrastructures, cryptographic infrastructure and finite field arithmetic.
 \end{IEEEbiography}
 
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{gustavo_banegas.jpg}}]{Gustavo de Souza Banegas}
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{gustavo_banegas.jpg}}]{Gustavo Banegas}
 is a cryptographer and researcher with the ECLAIR team, Inria Saclay, and a lecturer
 at the LIX laboratory, École Polytechnique, Institut Polytechnique de Paris, France.
 He received the M.Sc. degree in computer science from the Universidade Federal de
