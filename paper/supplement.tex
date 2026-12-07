@@ -37,7 +37,7 @@
 \date{}
 \maketitle
 
-This Supplementary Material accompanies the paper and contains additional proofs, Tables~S1--S3, and Figs.~S1 and~S2. Items are numbered as in the main text unless they carry the prefix S.
+This Supplementary Material accompanies the paper and contains additional proofs, corrections to the pseudocode of \cite{BCP2019}, Tables~S1--S3, and Figs.~S1 and~S2. Items are numbered as in the main text unless they carry the prefix S.
 
 \section{Proof of Theorem 13 (chain construction)}
 
@@ -147,6 +147,10 @@ $o=5$, and $(2^4-1)/5=3$. The polynomials $f_{3,1}$ and $f_{4,1}$ are
 irreducible of orders $31=2^5-1$ and $63=2^6-1$, that is, primitive, so the
 gcd condition is automatic. The three cases follow.
 \end{proof}
+
+\section{Corrections to the pseudocode of the first family}
+
+The pseudocode of Algorithms 2 and 3 of \cite{BCP2019} contains index errors, which are corrected in the circuits used here. In Algorithm 2, $T_1$ must be defined with $d_{i+2b+c}$ instead of $d_{i+2b+1}$, and the last line must read $D_{red}[2b+c-1]\leftarrow d_{2b+c-1}\oplus d_{3b+c-1}\oplus d_{3b+2c-1}$. In Algorithm 3, $T_1$ must be defined for $0\le i\le c-1$, and $D_{red}[c-1]$ must also contain $d_{8c-1}$. With these corrections both algorithms compute the reduction with the stated numbers of XORs, $3m-2$ and $12c-1$.
 
 \section{Supplementary tables and figures}
 
