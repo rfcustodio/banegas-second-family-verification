@@ -727,15 +727,13 @@ For instance, if $b=7$ and $c=1$, then $m=9$, $n=7$ and the stride is $3$. The
 index sequences are $\{0,3,6\}$, $\{1,4,7\}$ and $\{2,5\}$. Some corresponding
 comb sums are
 \[
-\begin{aligned}
-  C_6&=h_6,\\
-  C_3&=h_3+h_6,\\
-  C_0&=h_0+h_3+h_6,\\
-  C_1&=h_1+h_4+h_7,\\
-  C_2&=h_2+h_5.
-\end{aligned}
+  C_6 =h_6,
+  C_3 =h_3+h_6,
+  C_0 =h_0+h_3+h_6\,\]
+  \[
+  C_1 =h_1+h_4+h_7,
+  C_2 =h_2+h_5.
 \]
-
 
 \begin{theorem}[Closed-form quotient]
 \label{thm:quotient}
@@ -807,8 +805,7 @@ Hence
 \begin{align*}
  U_k
  &=q_k+q_{k-c}\\
- &=(C_k+C_{k+c}+h_{k+b+c})\\
- &\quad +(C_{k-c}+C_k+h_{k+b}).
+ &=(C_k+C_{k+c}+h_{k+b+c}) +(C_{k-c}+C_k+h_{k+b}).
 \end{align*}
 The two occurrences of $C_k$ cancel, and $k+b+c\ge b+2c=m>n$, so
 $h_{k+b+c}=0$. Therefore,
@@ -1241,12 +1238,10 @@ one gate less, so some slack remains in that range.
 For $f_{8,1}=x^{10}+x^9+x^8+x+1$ we have $m=10$, $n=8$, $c=1$ and
 $\sigma(t)=(t+1)\bmod3$. \Cref{alg:chain} computes
 \begin{align*}
-  P_7&=h_6\xor h_8, & E_6&=h_6\xor h_7,\\
-  P_5&=h_4\xor E_6, & E_5&=h_5\xor P_7,\\
-  P_4&=h_3\xor E_5, & E_3&=h_3\xor P_5,\\
-  P_2&=h_1\xor E_3, & E_2&=h_2\xor P_4,\\
-  P_1&=h_0\xor E_2, & E_0&=h_0\xor P_2,\\
-  P_3&=E_2\xor E_3, & P_6&=E_5\xor E_6,
+  P_7&=h_6\xor h_8, & E_6&=h_6\xor h_7, & P_5&=h_4\xor E_6,\\
+  E_5&=h_5\xor P_7,&  P_4&=h_3\xor E_5, & E_3&=h_3\xor P_5,\\
+  P_2&=h_1\xor E_3, & E_2&=h_2\xor P_4, & P_1&=h_0\xor E_2\\
+  E_0&=h_0\xor P_2, &P_3&=E_2\xor E_3, & P_6&=E_5\xor E_6,
 \end{align*}
 and then $U_0=E_0$, $U_k=P_k$ for $1\le k\le7$, $U_8=h_7$ and $U_9=h_8$. These
 are $12$ gates, against $14$ in \cref{alg:main} (six for the comb sums and
