@@ -85,21 +85,7 @@ Engineering Research Council of Canada (NSERC) under Grant RGPIN-2024-05342.}
 \corresp{Corresponding author: Ricardo Custódio (e-mail: ricardo.custodio@ufsc.br)}
 
 \begin{abstract}
-In polynomial-basis arithmetic over \(\F_{2^m}\), the defining irreducible polynomial
-determines the cost of modular reduction. Using a greedy exclusive-or (XOR) counting heuristic, Banegas
-identified two families of pentanomials with low reduction cost. The first has since been
-analyzed, but the second,
-\(f_{b,c}(x)=x^{b+2c}+x^{b+c}+x^b+x^c+1\) with \(b>c\ge1\), was left open. For \(m=b+2c\), we derive a closed form for the quotient of the polynomial
-division, in terms of comb sums of stride \(3c\), and turn it into a reduction circuit with
-at most \(3m-c-3\) XOR gates and depth at most \(\lfloor (m-2)/(3c)\rfloor+4\). A second
-construction splits the computation of the intermediate sums into \(c\) independent chains and uses \(3m-3-N(b,c)\)
-XOR gates, where \(N(b,c)\) is the number of integers \(z\) with \(1\le z\le b+c-1\) and \(\lfloor z/c\rfloor\equiv 2 \pmod 3\); it is shorter whenever \(b\ge4c+1\). For appropriate parameter sequences, both bounds asymptotically approach \(8m/3\) gates, at opposite ends of the admissible range of \(c\). Members built from five
-small base pentanomials split into independent strips, and strip programs that a Boolean satisfiability (SAT) solver proves optimal give shorter circuits. We verified both constructions symbolically
-for all 201{,}117 members with \(m\le1{,}100\). A census in this range
-found irreducible members in 720 degrees, 288 of them without irreducible trinomials. In
-the 405 degrees where both families have irreducible members, the reduction bounds of the
-second family are lower, by \(9.7\%\) on average. The first family has depth 3; with
-depth at most 4, the second still needs fewer gates in 292 of these degrees. At the degrees 163 and 571 of the National Institute of Standards and Technology (NIST), the best circuits constructed for members of the second family use 440 and 1{,}528 XOR gates, respectively, against 571 and 2{,}003 for greedy reduction circuits of the corresponding NIST pentanomials.
+Reduction modulo the defining polynomial is a large part of the cost of arithmetic in binary extension fields, and the choice of pentanomial determines that cost. Banegas identified two families of pentanomials with cheap reduction. The first has been studied; the second, \(f_{b,c}(x)=x^{b+2c}+x^{b+c}+x^b+x^c+1\) with \(b>c\ge1\), was left open. We close this gap. For \(m=b+2c\), we obtain a closed form for the quotient of the division, written with comb sums of stride \(3c\), and a reduction circuit with at most \(3m-c-3\) XOR gates. A second construction, built from \(c\) independent chains, uses \(3m-3-N(b,c)\) gates and is shorter whenever \(b\ge4c+1\). Both approach \(8m/3\) gates, at opposite ends of the parameter range. Five small base pentanomials yield strips whose programs a Boolean satisfiability (SAT) solver proves optimal, giving shorter circuits still. Both constructions were verified symbolically for all 201{,}117 members with \(m\le1{,}100\). An irreducibility census in this range finds irreducible members in 720 degrees, 288 of them without an irreducible trinomial. At the degrees 163 and 571 of the National Institute of Standards and Technology (NIST), the best constructed circuits need 440 and 1{,}528 XOR gates, against 571 and 2{,}003 for greedy reduction circuits of the NIST pentanomials.
 \end{abstract}
 
 \begin{keywords}
