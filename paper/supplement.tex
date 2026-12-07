@@ -37,16 +37,16 @@
 \date{}
 \maketitle
 
-This Supplementary Material accompanies the paper. It contains the proofs that were moved out of the main text to meet the page limit, together with Tables~S1 and~S2 and Figs.~S1 and~S2. Items are numbered as in the main text unless they carry the prefix S.
+This Supplementary Material accompanies the paper and contains additional proofs, Tables~S1--S3, and Figs.~S1 and~S2. Items are numbered as in the main text unless they carry the prefix S.
 
 \section{Proof of Theorem 13 (chain construction)}
 
 \begin{proof}
 \emph{Availability of operands.} In the first loop, $P_i$ with $\sigma(i)\ne1$
 uses $E_{i+c}$. Either $i+c>n-c$, and the value is free by Lemma 12, or
-$\sigma(i+c)=\sigma(i)+1\in\{0,1\}$ and $E_{i+c}$ was computed at the earlier
+$\sigma(i+c)=(\sigma(i)+1)\bmod 3\in\{0,1\}$ and $E_{i+c}$ was computed at the earlier
 step $i+c$. Likewise, $E_i$ with $\sigma(i)\ne2$ uses $P_{i+2c}$, which is
-either free or has $\sigma(i+2c)=\sigma(i)+2\in\{0,2\}$ and index at least
+either free or has $\sigma(i+2c)=(\sigma(i)+2)\bmod 3\in\{0,2\}$ and index at least
 $2c-1$, so it was computed at step $i+2c$. In the second loop, $\sigma(k)=1$
 gives $\sigma(k-c)=0$, so both $E_{k-c}$ and $E_k$ are available. The values
 $E_k$ with $k\le 2c-2$ used in the third loop have $\sigma(k)\in\{0,1\}$.
@@ -87,7 +87,7 @@ $b-c=m-3c$ gives $3m-3-N\le\tfrac83m+c-3$.
 
 \noindent\textbf{Corollary 16.}
 \begin{proof}
-The coefficient of $x^t$ in $\sum_{\zeta\ge0}(H\gg3c\zeta)$ is the comb sum $C_t$. The
+The coefficient of $x^t$ in $\bigoplus_{\zeta\ge0}(H\gg3c\zeta)$ is the comb sum $C_t$. The
 expression for $Q$ follows from (6), while $U=(1+x^c)Q$ and the
 expression for the remainder follow from (8).
 
@@ -128,8 +128,7 @@ $\Red(f)\le m+\Red(M')$. Conversely, take any circuit for the reduction map.
 Each $d_i$ occurs only in $r_i$, and $r_i\ne d_i$ because $\pi_i\ne0$, so some
 gate receives $d_i$ directly. Setting $d_i=0$ turns that gate into a copy of its
 other operand (or into the constant $0$), so it can be removed without changing
-the outputs for $d_i=0$. Doing this for $i=0,\dots,m-1$ removes at least $m$
-gates and leaves a circuit for $M'$. Hence $\Red(f)\ge m+\Red(M')$.
+the outputs for $d_i=0$. After each substitution, the resulting circuit is simplified before the next low input is treated. Every remaining low input still affects its output, and the associated high-input linear form remains nonzero, so at least one further gate is removed at each step. After $m$ steps, at least $m$ gates have been removed and a circuit for $M'$ remains. Hence $\Red(f)\ge m+\Red(M')$.
 \end{proof}
 
 \section{Proof of Proposition 20 (irreducible special members)}
@@ -263,6 +262,13 @@ $\sigma(t)$ & Periodic chain selector\\
 $N(b,c)$ & Index count in Theorem~13 of the main text\\
 $\nu$ & Number of doubling stages\\
 $\Red(f)$ & Minimum number of XOR gates for $f$\\
+$\rho$ & Strip index\\
+$R_1(G),\ R_2(G)$ & Lengths of the strip programs used for the two strip sizes\\
+$\delta_1(G),\ \delta_2(G)$ & Gate savings of the strip programs relative to Algorithm 1\\
+$M'$ & Reduction matrix restricted to the high inputs\\
+$\theta$ & Maximum depth of the sequential comb sums\\
+$\Delta$ & Auxiliary depth bound of the chain construction\\
+$o$ & Order of the base polynomial $G$\\
 $\CX(f)$, $\dX(f)$ & Conta-XOR count, direct XOR count\\
 $M_f$ & Reduction matrix of $f$\\
 \bottomrule
