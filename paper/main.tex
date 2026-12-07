@@ -2007,7 +2007,7 @@ The comparisons above count XOR gates. In depth, the first family has the
 advantage. We built the reduction circuits of the $755$ irreducible members of
 the first family with $m\le1{,}100$, with the gate counts of \cite{BCP2019}
 ($3m-2$, and $\tfrac{12}{5}m-1$ for the two members with $b=2c$, of degrees $5$
-and $155$),\footnote{The pseudocode of Algorithms 2 and 3 of \cite{BCP2019} contains index errors, which are corrected in the circuits used here. In Algorithm 2, $T_1$ must be defined with $d_{i+2b+c}$ instead of $d_{i+2b+1}$, and the last line must read $D_{red}[2b+c-1]\leftarrow d_{2b+c-1}\oplus d_{3b+c-1}\oplus d_{3b+2c-1}$. In Algorithm 3, $T_1$ must be defined for $0\le i\le c-1$, and $D_{red}[c-1]$ must also contain $d_{8c-1}$. With these corrections both algorithms compute the reduction with the stated numbers of XORs, $3m-2$ and $12c-1$.} and checked them symbolically: all of them have depth $3$. For the
+and $155$),(corrections to its pseudocode are given in Section~S5 of the Supplementary Material) and checked them symbolically: all of them have depth $3$. For the
 second family, the bound of \cref{prop:depth} equals $4$ only when $3c>m-2$,
 and it grows as $c$ decreases, while the members with the fewest gates often
 have small $c$ (\cref{thm:chain}).
@@ -2114,17 +2114,7 @@ of the median.
 
 \begin{table}[t]
 \centering\small
-\caption{Ticks per independent reduction and per step of a squaring chain
-(squaring followed by reduction) at the NIST degrees, measured on an Intel
-Xeon processor at $2.10$\,GHz with the time-stamp counter, not with core
-cycles. Each value is the median over eight runs of the minimum over the
-trials of a run; the runs differ only in the schedule described in
-\cref{sec:software}. Gate counts are the smaller of the bounds of
-\cref{thm:main,thm:chain} for second-family members, $3m-2$ for first-family
-members, $2m-2$ for trinomials, and the Conta-XOR counts of \cref{tab:nist} for
-NIST pentanomials. The column \emph{best XOR bound} reports the smallest gate count among the evaluated bit-level constructions. The timings use the word-level formulation of \cref{cor:word}, which is based on Algorithm~1, so for some members the gate count and the timing refer to different constructions. For second-family members, $\nu=\lceil\log_2(\lfloor n/(3c)\rfloor+1)\rceil$
-as in \cref{cor:word}; first-family members use no comb sums, so their $\nu$
-is entered as $0$. The lowest value in each column and degree is in bold.}
+\caption{Ticks per independent reduction and per squaring step at the NIST degrees, measured with the time-stamp counter on an Intel Xeon at $2.10$\,GHz, not with core cycles. Each value is the median over eight runs. Gate counts are the smallest bound of \cref{thm:main,thm:chain} for second-family members, $3m-2$ for first-family members (with $\nu=0$), $2m-2$ for trinomials, and the Conta-XOR counts of \cref{tab:nist} for NIST pentanomials. The \emph{best XOR bound} column is the smallest gate count among the evaluated constructions; timings use the word-level formulation of \cref{cor:word}. The lowest value in each column and degree is in bold.}
 \label{tab:software}
 \setlength{\tabcolsep}{1.9pt}
 \begin{tabular}{@{}r l r c r r r r@{}}
