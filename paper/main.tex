@@ -1166,7 +1166,7 @@ last part of \cref{lem:chain} and cost nothing. The values $U_k$ with $c\le k\le
 
 \begin{algorithm}[t]
 \caption{Chain construction for reduction modulo $f_{b,c}$, with $m=b+2c$,
-$n=m-2$, $h_s=d_{m+s}$, and $E_t=h_t$, $P_k=h_{k-c}$ for indices above $n-c$.}
+$n=m-2$, $h_s=d_{m+s}$, and $E_t=h_t$, $P_k=h_{k-c}$ for indices above $n-c$. These are aliases of the inputs and require no XOR gate; the first loop runs downward with unit step.}
 \label{alg:chain}
 \Input{$d_0,\dots,d_{2m-2}$}
 \Output{$r_0,\dots,r_{m-1}$ with
@@ -1280,9 +1280,8 @@ $2\lfloor(n-c)/(3c)\rfloor+6$.
 \end{proposition}
 
 \begin{proof}
-By induction from the top, the value $E_t$ has depth at most
-$2\lfloor(n-c-t)/(3c)\rfloor+2$, since $E_t$ depends on $P_{t+2c}$, which
-depends on $E_{t+3c}$. Hence every value $E_t$ has depth at most
+By induction from the top, for $0\le t\le n-c$ the value $E_t$ has depth at most
+$2\lfloor(n-c-t)/(3c)\rfloor+2$, since $E_t$ depends on $P_{t+2c}$, which depends on $E_{t+3c}$. Indices above $n-c$ are aliases of inputs (\cref{lem:chain}) and have depth zero, which is the base of the induction. Hence every value $E_t$ has depth at most
 $\Delta=2\lfloor(n-c)/(3c)\rfloor+2$, every value $P_k$ and every $U_k$ with
 $k\le c-2$ has depth at most $\Delta+1$, and every $U_k$ with $c\le k\le 2c-2$
 has depth at most $\Delta+2$. The outputs add two more levels.
@@ -1303,7 +1302,7 @@ and $P$, the shared pairs $Z_i$, and every identity of \cref{lem:chain} and
 the cost of \cref{alg:chain}, except for the shortest chains, with three
 indices, where the shared pairs of \cref{alg:main} save one gate; such chains
 occur only when $b<2c$. Shorter programs, such as the one for $f_{5,2}$, must
-therefore use sums that are not of the forms considered here.
+therefore use sums that are not of the forms considered here. The instances were solved with the RC2 algorithm of PySAT (version 1.9.dev21), using the CaDiCaL 1.5.3 backend (cadical153).
 
 
 % ==================================================================
@@ -1359,9 +1358,7 @@ with out-of-range coefficients taken as zero.
 
 Let
 \[
-  \nu=\left\lceil
-  \log_2\left(\frac{n+1}{3c}\right)
-  \right\rceil,
+  \nu=\left\lceil\log_2\left(\left\lfloor\frac{n}{3c}\right\rfloor+1\right)\right\rceil,
 \]
 with $\nu=0$ when $3c>n$. The reduction requires $\nu+5$ shift-and-XOR operations on
 bit vectors: $\nu$ for the comb sums, two for $Q$, one for $U$, and two for the
@@ -1384,7 +1381,7 @@ monic binary modulus, in which the feedback recurrence is inverted by a product
 of Frobenius powers, with exactly $\lceil\log_2(m/\varepsilon_{\min})\rceil$
 sequential feedback stages, where $\varepsilon_{\min}$ is the distance from $m$ to the
 highest nonleading exponent. For $f_{b,c}$ this distance is $m-(b+c)=c$. The
-doubling steps of \cref{cor:word} number $\nu=\lceil\log_2((n+1)/(3c))\rceil$,
+doubling steps of \cref{cor:word} number $\nu=\lceil\log_2(\lfloor n/(3c)\rfloor+1)\rceil$,
 one or two fewer for every member with $m\le1{,}100$, because the comb sums obey
 $C_j+C_{j+3c}=h_j$, a recurrence with a single feedback term at distance $3c$
 that comes from the sparse multiple of \cref{prop:basic}(ii). Their
@@ -2150,7 +2147,7 @@ trials of a run; the runs differ only in the schedule described in
 \cref{sec:software}. Gate counts are the smaller of the bounds of
 \cref{thm:main,thm:chain} for second-family members, $3m-2$ for first-family
 members, $2m-2$ for trinomials, and the Conta-XOR counts of \cref{tab:nist} for
-NIST pentanomials. The column \emph{best XOR bound} reports the smallest gate count among the evaluated bit-level constructions. The timings use the word-level formulation of \cref{cor:word}, which is based on Algorithm~1, so for some members the gate count and the timing refer to different constructions. For second-family members, $\nu=\lceil\log_2((n+1)/(3c))\rceil$
+NIST pentanomials. The column \emph{best XOR bound} reports the smallest gate count among the evaluated bit-level constructions. The timings use the word-level formulation of \cref{cor:word}, which is based on Algorithm~1, so for some members the gate count and the timing refer to different constructions. For second-family members, $\nu=\lceil\log_2(\lfloor n/(3c)\rfloor+1)\rceil$
 as in \cref{cor:word}; first-family members use no comb sums, so their $\nu$
 is entered as $0$. The lowest value in each column and degree is in bold.}
 \label{tab:software}
