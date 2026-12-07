@@ -93,16 +93,14 @@ analyzed, but the second,
 division, in terms of comb sums of stride \(3c\), and turn it into a reduction circuit with
 at most \(3m-c-3\) XOR gates and depth at most \(\lfloor (m-2)/(3c)\rfloor+4\). A second
 construction splits the computation of the intermediate sums into \(c\) independent chains and uses \(3m-3-N(b,c)\)
-XOR gates, where \(N(b,c)\) is the number of integers \(z\) with \(1\le z\le b+c-1\) and \(\lfloor z/c\rfloor\equiv 2 \pmod 3\) (Theorem~\ref{thm:chain}); it is shorter whenever \(b\ge4c+1\). Both
-approach \(8m/3\) gates, at opposite ends of the range of \(c\). Members built from five
+XOR gates, where \(N(b,c)\) is the number of integers \(z\) with \(1\le z\le b+c-1\) and \(\lfloor z/c\rfloor\equiv 2 \pmod 3\); it is shorter whenever \(b\ge4c+1\). Both approach \(8m/3\) gates, at opposite ends of the range of \(c\). Members built from five
 small base pentanomials split into independent strips, and strip programs that a Boolean satisfiability (SAT) solver proves optimal give shorter circuits. We verified both constructions symbolically
 for all 201{,}117 members with \(m\le1{,}100\). A census in this range
 found irreducible members in 720 degrees, 288 of them without irreducible trinomials. In
 the 405 degrees where both families have irreducible members, the reduction bounds of the
 second family are lower, by \(9.7\%\) on average. The first family has depth 3; with
 depth at most 4, the second still needs fewer gates in 292 of these degrees. At the degrees 163 and 571 of the National Institute of Standards and Technology (NIST), the best
-members need 440 and 1{,}528 XOR gates, against 571 and 2{,}003 for the NIST
-pentanomials.
+members need 440 and 1{,}528 XOR gates, against 571 and 2{,}003 for greedy reduction circuits of the corresponding NIST pentanomials.
 \end{abstract}
 
 \begin{keywords}
@@ -264,7 +262,7 @@ $\Ftm$ is a polynomial $D(x)=\sum_{j=0}^{2m-2}d_jx^j$, which can be written as
   H(x)=\sum_{s=0}^{m-2}h_sx^s.
 \end{gathered}
 \end{equation}
-Here $n=m-2$, and $h_s=d_{m+s}$ are the coefficients of the high part $H$. Reduction modulo $f$
+Here $n=m-2$, and $h_s=d_{m+s}$ are the coefficients of the high part $H$. Table~S3 of the Supplementary Material lists the main notation. Coefficients are extended by zero outside their index ranges, summation indices are integers, and empty sums are zero. Reduction modulo $f$
 produces $R(x)=D(x)\bmod f(x)$. Since reduction is a fixed
 $\F_2$-linear map, it can be represented by a matrix
 $M_f\in\F_2^{m\times(2m-1)}$. Column $j$ of this matrix contains the
@@ -396,7 +394,7 @@ upper bound on the degree of the polynomial $H$ in \eqref{eq:split}, that is,
 the index of its highest coefficient $h_n$.
 \end{definition}
 
-The restriction $b>c$, adopted in \cite{Banegas2015}, ensures that the five
+Unless stated otherwise, $b$, $c$, $m$ refer to the second family, so $m=b+2c$ (for the first family, $m=2b+c$).\ The restriction $b>c$, adopted in \cite{Banegas2015}, ensures that the five
 exponents are distinct. In particular, $c<b<b+c<b+2c$.
 
 \begin{proposition}\label{prop:basic}
@@ -724,9 +722,9 @@ separately.
 
 \begin{definition}[Comb sums]
 \label{def:comb}
-For $t\ge0$, define
+For every integer $t\ge0$, define
 \[
-  C_t=\sum_{\zeta\ge0,\ t+3c\zeta\le n}h_{t+3c\zeta}.
+  C_t=\bigoplus_{\zeta\ge0,\ t+3c\zeta\le n}h_{t+3c\zeta}.
 \]
 Thus, $C_t$ is the sum of the high coefficients with indices congruent to $t$
 modulo $3c$ and not smaller than $t$ (see Fig.~S2 of the Supplementary Material). In particular,
@@ -756,14 +754,14 @@ comb sums are
 
 \begin{theorem}[Closed-form quotient]
 \label{thm:quotient}
-For $f=f_{b,c}$ and $0\le j\le n$,
+For $f=f_{b,c}$ and every integer $j\ge0$,
 \begin{equation}\label{eq:qclosed}
   q_j=C_j+C_{j+c}+h_{j+b+c},
 \end{equation}
 where $h_s=0$ for $s>n$.
 
 Consequently, the polynomial $U=(1+x^c)Q$, whose coefficients are
-$U_k=q_k+q_{k-c}$, satisfies
+$U_k=q_k+q_{k-c}$ (and $U_k=0$ for $k\notin\{0,\dots,n+c\}$), satisfies
 \begin{equation}\label{eq:Uclosed}
   U_k=
   \begin{cases}
@@ -849,17 +847,17 @@ of the reciprocal polynomial
 \[
   f^*(y)=y^mf(y^{-1})=1+y^c+y^{2c}+y^{b+c}+y^m.
 \]
-Write $T^*(y)=y^pT(y^{-1})$ for a polynomial $T(x)$ of degree at most $p$, with
+Write $W^*(y)=y^pW(y^{-1})$ for a polynomial $W(x)$ of degree at most $p$, with
 $p=n$ for $H$ and $Q$, so that $H^*(y)$ and $Q^*(y)$ are polynomials in $y$. Reversing
 $D=Qf+R$ shows that $Q^*(y)\equiv H^*(y)\,(f^*(y))^{-1}\pmod{y^{m-1}}$, where the modulus
 $y^{m-1}=y^{n+1}$ covers all coefficients of $Q^*$ and $H^*$, since both have degree at most $n$. Hence
 \begin{equation}\label{eq:recip}
   (f^*)^{-1}\equiv\frac{1+y^c}{1+y^{3c}}+y^{b+c}\pmod{y^{m-1}}.
 \end{equation}
-Indeed, with $A=1+y^c+y^{2c}$ and $T=y^{b+c}$, the term $y^m$ vanishes modulo
-$y^{m-1}$, and $T^2$ does too because $2(b+c)\ge m-1$, so
-$(A+T)^{-1}\equiv A^{-1}+TA^{-2}\pmod{y^{m-1}}$. Over $\F_2$, $A^2=1+y^{2c}+y^{4c}$, hence
-$A^{-2}\equiv1\pmod{y^{2c}}$ and $TA^{-2}\equiv T$ because $b+3c\ge m-1$;
+Indeed, with $A=1+y^c+y^{2c}$ and $B=y^{b+c}$, the term $y^m$ vanishes modulo
+$y^{m-1}$, and $B^2$ does too because $2(b+c)\ge m-1$, so
+$(A+B)^{-1}\equiv A^{-1}+BA^{-2}\pmod{y^{m-1}}$. Over $\F_2$, $A^2=1+y^{2c}+y^{4c}$, hence
+$A^{-2}\equiv1\pmod{y^{2c}}$ and $BA^{-2}\equiv B$ because $b+3c\ge m-1$;
 finally $A^{-1}=(1+y^c)/(1+y^{3c})$. The rational term of \eqref{eq:recip}
 produces the periodic pattern of stride $3c$, that is, $C_j+C_{j+c}$ in
 \eqref{eq:qclosed}, and the monomial $y^{b+c}$ produces the isolated correction
@@ -1025,16 +1023,12 @@ Adding these contributions gives
 &\qquad=2b+3c-3+m\\
 &\qquad=3m-c-3.
 \end{align*}
-This establishes the stated upper bound. The count assumes that all operands are
-distinct. If some of them coincide or cancel, the program becomes shorter, never
-longer. In our verification up to $m=1{,}100$, this happens only for the equally
-spaced members $b=2c$.
+This establishes the stated upper bound. \cref{alg:main} emits exactly $3m-c-3$ XOR instructions; redundant gates, when present, may be removed, so $3m-c-3$ bounds $\Red(f_{b,c})$.
 \end{proof}
 
 We verified \cref{alg:main} symbolically for all $201{,}117$ members of the family
 with $m\le1{,}100$: in every case, the program computes $D\bmod f_{b,c}$ exactly,
-as a linear map on the $2m-1$ input coefficients, and uses exactly $3m-c-3$ XOR
-gates.
+as a linear map on the $2m-1$ input coefficients, and emits exactly $3m-c-3$ XOR instructions before simplification.
 
 The bound corresponds to fewer than three XOR gates per output bit. For a fixed
 degree $m$, increasing $c$ decreases the bound, subject to $b>c$. Members with
@@ -1086,8 +1080,7 @@ most
   (m-1)^2+3m-c-3
   =m^2+m-c-2
 \]
-XOR gates. This is $c+1$ fewer XOR gates than the corresponding bound for
-Banegas' first family (\cref{tab:known}).
+XOR gates. This is $c+1$ fewer XOR gates than the general bound for Banegas' first family (\cref{tab:known}).
 \end{corollary}
 
 \begin{example}\label{ex:16}
@@ -1303,7 +1296,7 @@ constructions therefore offer a trade-off between area and delay. The
 word-level formulation and the low-depth variant of the next section are based
 on \cref{alg:main}.
 
-The construction is also optimal in a restricted sense. We modeled one chain as
+The construction is also optimal within the restricted search space considered here. We modeled one chain as
 a weighted maximum satisfiability (MaxSAT) problem whose programs may use the comb sums, the values $E$
 and $P$, the shared pairs $Z_i$, and every identity of \cref{lem:chain} and
 \cref{thm:quotient}. For every chain length up to $1{,}100$, the optimum equals
@@ -1333,7 +1326,7 @@ by $x^p$.
 \label[corollary]{cor:word}
 With $L$ and $H$ as defined in \eqref{eq:split}, let
 \begin{align*}
-  C &= \textstyle\sum_{\zeta\ge0}(H\gg 3c\zeta),\\
+  C &= \bigoplus_{\zeta\ge0}(H\gg 3c\zeta),\\
   Q &= C\xor(C\gg c)\xor(H\gg(b+c)),\\
   U &= Q\xor(Q\ll c).
 \end{align*}
@@ -1642,7 +1635,7 @@ drat-trim; a program with fewer gates can always be padded with unused gates, so
 this rules out every shorter program. Values without such a certificate are
 marked as upper bounds. The programs and the conjunctive normal form (CNF) instances are in the repository
 given at the end of the paper. The certificates, about $46$~MB compressed, are
-distributed as a release asset of the same repository; their SHA-256 hashes are
+distributed as a release asset of the same repository; their SHA-256 (Secure Hash Algorithm, 256-bit) hashes are
 recorded with the CNF instances, and a script checks them with drat-trim or
 regenerates them.
 \Cref{tab:exact} summarizes the results. For the base polynomials of
@@ -1875,13 +1868,12 @@ members.
 
 \begin{proposition}[Irreducible special members]\label{prop:specirr}
 Let $f=f_{b,c}=G(x^\gamma)$ as in \cref{def:special}, with $\kappa=\deg G$. Then $f$
-is irreducible over $\F_2$ if and only if $G$ is irreducible and, denoting by
-$o$ the order of $G$, every prime divisor of $\gamma$ divides $o$ and
+is irreducible over $\F_2$ if and only if $G$ is irreducible and, denoting by $o=\operatorname{ord}(G)$ the least $o\ge1$ with $G\mid x^o-1$, every prime divisor of $\gamma$ divides $o$ and
 $\gcd\bigl(\gamma,(2^\kappa-1)/o\bigr)=1$. In particular, a special member is
 irreducible if and only if one of the following holds:
 \begin{enumerate}[label=(\roman*),itemsep=1pt]
-  \item $G=f_{2,1}$ and $\gamma$ is a power of $5$;
-  \item $G=f_{3,1}$ and $\gamma$ is a power of $31$;
+  \item $G=f_{2,1}$ and $\gamma=5^i$ with $i\ge0$;
+  \item $G=f_{3,1}$ and $\gamma=31^i$ with $i\ge0$;
   \item $G=f_{4,1}$ and $\gamma=3^i7^j$ with $i,j\ge0$.
 \end{enumerate}
 \end{proposition}
@@ -2126,7 +2118,7 @@ reference.
 
 \begin{sloppypar}
 We measured on an Intel Xeon processor at $2.10$\,GHz, using Clang~18.1.3
-with \texttt{-O3} \texttt{-march=native} \texttt{-fno-vectorize} \texttt{-fno-slp-vectorize} and GCC~13.3.0
+with \texttt{-O3} \texttt{-march=native} \texttt{-fno-vectorize} \texttt{-fno-slp-vectorize} and the GNU Compiler Collection (GCC)~13.3.0
 with \texttt{-O3} \texttt{-march=native} \texttt{-fno-tree-vectorize}, so auto-vectorization is
 disabled for both compilers. Hardware performance
 counters were not available in this environment, so the timings read the
@@ -2296,9 +2288,7 @@ the strip programs of \cref{tab:base} are optimal, but the list of
 larger base polynomials, such as $f_{6,1}$ and $f_{5,2}$, would extend the
 strip bound \eqref{eq:specialbound} to further ratios $b/c$. For members with
 $\gamma>1$, irreducibility reduces to that of the base polynomial, and for
-special members it is completely described by \cref{prop:specirr}. For members
-with $\gcd(b,c)=1$, however, irreducibility is known only from the
-computational census, and algebraic conditions remain to be found. Finally,
+special members it is completely described by \cref{prop:specirr}. For generic members with $\gcd(b,c)=1$, we do not establish an algebraic characterization of irreducibility; our evidence is the computational census. Finally,
 jointly optimizing polynomial multiplication and reduction, as in
 Mastrovito-type multipliers \cite{Mastrovito1989,ReyhaniHasan2004}, and
 evaluating the resulting circuits under realistic area and delay constraints
@@ -2328,8 +2318,7 @@ received the Ph.D. degree in computer science from the Universidade Federal do R
 Grande do Sul (UFRGS), Brazil. He is a Full Professor with the Department of Informatics
 and Statistics (INE), Universidade Federal de Santa Catarina (UFSC), Florianópolis,
 Brazil, where he has coordinated the Computer Security Laboratory (LabSEC) for more than
-25 years. He contributed to the technical foundations of the Brazilian public key
-infrastructure (ICP-Brasil). His research interests include digital signatures, public
+25 years. He contributed to the technical foundations of the Brazilian public key infrastructure (ICP-Brasil). His research interests include digital signatures, public
 key infrastructures, cryptographic infrastructure and finite field arithmetic.
 \end{IEEEbiography}
 

@@ -238,6 +238,37 @@ additional high coefficient (blue).}
 \label{fig:comb}
 \end{figure*}
 
+
+\begin{table}[!htbp]
+\centering
+\caption{Notation used in the paper. Symbols local to a single proof are not listed.}
+\label{tab:notation}
+\begin{tabular}{@{}l l@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$b,c$ & Parameters of $f_{b,c}$ (second family), $b>c\ge1$\\
+$m$ & Degree of the modulus; $m=b+2c$ (first family: $m=2b+c$)\\
+$n$ & $m-2$, bound on the index of the high coefficients\\
+$\gamma,\ b',\ c'$ & $\gcd(b,c)$, and $b/\gamma$, $c/\gamma$\\
+$\kappa$, $G$ & Degree and polynomial of the base member $f=G(x^\gamma)$\\
+$D,L,H$ & Product, its low and high parts\\
+$Q,R$ & Quotient and remainder of $D$ modulo $f$\\
+$d_i,h_s,q_j,r_i$ & Coefficients of $D,H,Q,R$\\
+$U_k$ & Coefficient of $U=(1+x^c)Q$\\
+$C_t$ & Comb sum of stride $3c$\\
+$Z_i$ & Shared pair used by Algorithm~1 of the main text\\
+$E_t,P_k$ & Intermediate sums of the chain construction\\
+$\sigma(t)$ & Periodic chain selector\\
+$N(b,c)$ & Index count in Theorem~13 of the main text\\
+$\nu$ & Number of doubling stages\\
+$\Red(f)$ & Minimum number of XOR gates for $f$\\
+$\CX(f)$, $\dX(f)$ & Conta-XOR count, direct XOR count\\
+$M_f$ & Reduction matrix of $f$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 \end{document}
