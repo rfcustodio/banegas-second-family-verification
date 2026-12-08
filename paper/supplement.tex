@@ -37,7 +37,7 @@
 \date{}
 \maketitle
 
-This Supplementary Material accompanies the paper and contains additional proofs, corrections to the pseudocode of \cite{BCP2019}, Tables~S1--S3, and Figs.~S1 and~S2. Items are numbered as in the main text unless they carry the prefix S.
+This Supplementary Material accompanies the paper and contains additional proofs, corrections to the pseudocode of \cite{BCP2019}, Tables~S1--S4, and Figs.~S1 and~S2. Items are numbered as in the main text unless they carry the prefix S.
 
 \section{Proof of Theorem 13 (chain construction)}
 
@@ -105,8 +105,9 @@ $t+3c\cdot2^j\le n$. The number of gates at that step is therefore
 \]
 Each step adds one level to the circuit depth.
 
-The first step, $j=0$, requires $n+1-3c=b-c-1$ gates, matching the comb-sum cost
-in Algorithm 1. The remaining steps account for the additional gates in the
+When $\nu\geq 1$, the first step, $j=0$, requires
+$n+1-3c=b-c-1$ XOR gates, matching the comb-sum cost
+in Algorithm~1. When $\nu=0$, both costs are zero. The remaining steps account for the additional gates in the
 stated bound.
 
 The subsequent stages are unchanged and contribute at most four levels, as
@@ -188,7 +189,7 @@ Total & & $40=3m-c-3$\\
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Irreducible special members with $5\le m\le1{,}100$. Closed form:
+\caption{Irreducible special members with $5\le m\le1100$. Closed form:
 $3m-c-3$ (Theorem 8); strips: bound (2) with
 Table 2; generic: best irreducible generic member of the same degree,
 with the better of Theorem 8 and Theorem 13.}
@@ -275,6 +276,10 @@ $\Delta$ & Auxiliary depth bound of the chain construction\\
 $o$ & Order of the base polynomial $G$\\
 $\CX(f)$, $\dX(f)$ & Conta-XOR count, direct XOR count\\
 $M_f$ & Reduction matrix of $f$\\
+$F_{u,v}$ & Unified pentanomial family \\
+$f^*(y)$ & Reciprocal polynomial of $f$ \\
+$w_i$ & Hamming weight of row $i$ of $M_f$ \\
+$S$ & Set of nonzero intermediate exponents of $f$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -282,11 +287,13 @@ $M_f$ & Reduction matrix of $f$\\
 
 \begin{table}[!htbp]
 \centering
-\caption{Index domains of the main variables. Each variable is extended by zero outside its domain when it appears in an identity.}
+\caption{Index domains of the main variables. Coefficient sequences and auxiliary sums are extended
+by zero outside their stated index domains whenever
+required by an identity. All indices are integers.}
 \label{tab:domains}
 \begin{tabular}{@{}l l@{}}
 \toprule
-Variable & Domain\\
+Symbol & Index domain \\
 \midrule
 $d_i$ & $0\le i\le 2m-2$\\
 $h_s$ & $0\le s\le n$\\
