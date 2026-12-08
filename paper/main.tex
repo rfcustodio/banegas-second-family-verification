@@ -396,9 +396,8 @@ Let $b>c\ge1$ be integers and set $m=b+2c$. The pentanomials
 \[
   f_{b,c}(x)=x^{b+2c}+x^{b+c}+x^b+x^c+1
 \]
-form \emph{Banegas' second family}. Throughout the paper, $n=m-2$ denotes an
-upper bound on the degree of the polynomial $H$ in \eqref{eq:split}, that is,
-the index of its highest coefficient $h_n$.
+form \emph{Banegas' second family}. Throughout the paper, $n=m-2$ denotes an upper bound
+on the degree of the polynomial $H$ in \eqref{eq:split}, that is, the largest admissible index of its coefficients.
 \end{definition}
 
 Unless stated otherwise, $b$, $c$, $m$ refer to the second family, so $m=b+2c$ (for the first family, $m=2b+c$).\ The restriction $b>c$, adopted in \cite{Banegas2015}, ensures that the five
@@ -2246,9 +2245,10 @@ and lower bounds that match it, is the main open problem. For special members,
 the strip programs of \cref{tab:base} are optimal, but the list of
 \cref{def:special} reflects what heuristics find; optimal strip programs for
 larger base polynomials, such as $f_{6,1}$ and $f_{5,2}$, would extend the
-strip bound \eqref{eq:specialbound} to further ratios $b/c$. For members with
-$\gamma>1$, irreducibility reduces to that of the base polynomial, and for
-special members it is completely described by \cref{prop:specirr}. For generic members with $\gcd(b,c)=1$, we do not establish an algebraic characterization of irreducibility; our evidence is the computational census. Finally,
+strip bound \eqref{eq:specialbound} to further ratios $b/c$. For members with $\gamma>1$, irreducibility depends
+on that of the base polynomial and on the arithmetic
+properties of $\gamma$. For special members, it is
+completely characterized by \cref{prop:specirr}. For generic members with $\gcd(b,c)=1$, we do not establish an algebraic characterization of irreducibility; our evidence is the computational census. Finally,
 jointly optimizing polynomial multiplication and reduction, as in
 Mastrovito-type multipliers \cite{Mastrovito1989,ReyhaniHasan2004}, and
 evaluating the resulting circuits under realistic area and delay constraints
