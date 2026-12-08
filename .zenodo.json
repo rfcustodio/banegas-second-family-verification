@@ -37,6 +37,11 @@
       "identifier": "https://github.com/rfcustodio/banegas-second-family-verification",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24968593",
+      "relation": "isVersionOf",
+      "scheme": "doi"
     }
   ]
 }

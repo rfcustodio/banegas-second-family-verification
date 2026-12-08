@@ -1,5 +1,7 @@
 # Banegas' second family of irreducible pentanomials
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24968593.svg)](https://doi.org/10.5281/zenodo.24968593)
+
 **Code, data and verification for the paper**
 
 > M. Tomaszewski, R. F. Custódio, G. Banegas and D. Panario,
@@ -18,6 +20,22 @@ reproduce the results, and the co-authors who want to check and improve the text
 [Resumo em português](#resumo-em-português)
 
 ---
+
+## How to cite
+
+The code, data and verification scripts are archived on Zenodo, DOI [10.5281/zenodo.24968593](https://doi.org/10.5281/zenodo.24968593). The DRAT certificates are attached to the GitHub release `sat-proofs-v22`.
+
+```bibtex
+@software{tomaszewski_custodio_banegas_panario_code,
+  author  = {Tomaszewski, Marcos and Custódio, Ricardo Felipe and Banegas, Gustavo and Panario, Daniel},
+  title   = {Code, data and verification for \"Efficient Closed-Form Reduction for Banegas' Second Family of Pentanomials\"},
+  year    = {2026},
+  version = {1.0.0},
+  publisher = {Zenodo},
+  doi     = {10.5281/zenodo.24968593},
+  url     = {https://doi.org/10.5281/zenodo.24968593}
+}
+```
 
 ## 1. What the paper is about
 
