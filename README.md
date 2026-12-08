@@ -1,6 +1,6 @@
 # Banegas' second family of irreducible pentanomials
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24968593.svg)](https://doi.org/10.5281/zenodo.24968593)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24968592.svg)](https://doi.org/10.5281/zenodo.24968592)
 
 **Code, data and verification for the paper**
 
@@ -23,7 +23,7 @@ reproduce the results, and the co-authors who want to check and improve the text
 
 ## How to cite
 
-The code, data and verification scripts are archived on Zenodo, DOI [10.5281/zenodo.24968593](https://doi.org/10.5281/zenodo.24968593). The DRAT certificates are attached to the GitHub release `sat-proofs-v22`.
+The code, data and verification scripts are archived on Zenodo. The DOI [10.5281/zenodo.24968592](https://doi.org/10.5281/zenodo.24968592) always resolves to the latest version; version 1.0.0 is at [10.5281/zenodo.24969158](https://doi.org/10.5281/zenodo.24969158). The DRAT certificates are attached to the GitHub release `sat-proofs-v22`.
 
 ```bibtex
 @software{tomaszewski_custodio_banegas_panario_code,
@@ -32,8 +32,8 @@ The code, data and verification scripts are archived on Zenodo, DOI [10.5281/zen
   year    = {2026},
   version = {1.0.0},
   publisher = {Zenodo},
-  doi     = {10.5281/zenodo.24968593},
-  url     = {https://doi.org/10.5281/zenodo.24968593}
+  doi     = {10.5281/zenodo.24968592},
+  url     = {https://doi.org/10.5281/zenodo.24968592}
 }
 ```
 
