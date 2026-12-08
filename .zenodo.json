@@ -1,0 +1,42 @@
+{
+  "title": "Efficient Closed-Form Reduction for Banegas' Second Family of Pentanomials: code, data and verification",
+  "description": "Code, data and verification scripts that reproduce every statement of the paper 'Efficient Closed-Form Reduction for Banegas' Second Family of Pentanomials' (M. Tomaszewski, R. F. Custódio, G. Banegas, D. Panario). Includes the closed-form reduction circuits (Algorithms 1 and 2), the census of irreducible members, the SAT programs and CNF instances, and the scripts that check each statement. The paper and supplementary material are included. Code and data are released under the MIT license; the paper text is not covered by this license.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Tomaszewski, Marcos",
+      "affiliation": "Universidade Federal de Santa Catarina (UFSC), Florianópolis, Brazil"
+    },
+    {
+      "name": "Custódio, Ricardo Felipe",
+      "affiliation": "Universidade Federal de Santa Catarina (UFSC), Florianópolis, Brazil",
+      "orcid": "0000-0001-9611-5694"
+    },
+    {
+      "name": "Banegas, Gustavo",
+      "affiliation": "Inria Saclay, LIX, École Polytechnique, Institut Polytechnique de Paris, France"
+    },
+    {
+      "name": "Panario, Daniel",
+      "affiliation": "Carleton University, Ottawa, Canada"
+    }
+  ],
+  "keywords": [
+    "binary finite fields",
+    "irreducible pentanomials",
+    "modular reduction",
+    "XOR circuit complexity",
+    "polynomial basis",
+    "SAT"
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "version": "1.0.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/rfcustodio/banegas-second-family-verification",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
